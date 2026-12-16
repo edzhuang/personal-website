@@ -3,7 +3,7 @@ export const experiences = [
     title: "software developer intern",
     company: "soti",
     companyHref: "https://soti.net",
-    date: "sep 2026 - present",
+    date: "sep 2026 - dec 2026",
   },
   {
     title: "ai engineer intern",
