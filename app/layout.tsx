@@ -20,14 +20,14 @@ export const metadata: Metadata = {
   icons: {
     icon: "/icon.svg",
   },
-  description: "cs @ mcmaster, software @ soti",
+  description: "cs @ mcmaster",
   metadataBase: new URL("https://www.eddiezhuang.com"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "eddie zhuang",
-    description: "cs @ mcmaster, software @ soti",
+    description: "cs @ mcmaster",
     url: "https://www.eddiezhuang.com",
   },
 };
