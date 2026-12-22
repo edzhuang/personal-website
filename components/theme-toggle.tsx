@@ -15,8 +15,8 @@ export function ThemeToggle() {
       className="text-muted hover:text-foreground transition-colors cursor-pointer"
       aria-label="toggle theme"
     >
-      <Sun className="size-5 dark:hidden" />
-      <Moon className="hidden size-5 dark:block" />
+      <Sun className="size-4 dark:hidden" />
+      <Moon className="hidden size-4 dark:block" />
     </button>
   );
 }
