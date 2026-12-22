@@ -1,48 +1,70 @@
+import type { figures } from "@/components/figures";
+
 export const experiences = [
   {
     title: "software developer intern",
     company: "soti",
     companyHref: "https://soti.net",
-    date: "sep 2026 - dec 2026",
+    date: "sep – dec 2026",
+    description:
+      "worked on the apple device side of mobicontrol, soti's device management platform, using .net and angular",
   },
   {
     title: "ai engineer intern",
     company: "bond brand loyalty",
     companyHref: "https://bondbl.com",
-    date: "may 2026 - aug 2026",
+    date: "may – aug 2026",
+    description:
+      "built internal llm tooling, including a multi-model assistant, a text classification service, and semantic search over slides",
   },
   {
     title: "undergraduate research assistant",
     company: "mcmaster university",
     companyHref: "https://mcmaster.ca",
-    date: "may 2024 - aug 2024",
+    date: "may – aug 2024",
+    description:
+      "conducted nserc-funded research on genetic algorithms for reinforcement learning, contributing to a c++ codebase",
   },
 ];
 
-export const projects = [
+export const projects: {
+  name: string;
+  href: string;
+  description: string;
+  figure: keyof typeof figures;
+}[] = [
   {
     name: "aura-1",
     href: "https://huggingface.co/edzhuang/aura-1",
-    description: "fine-tune of qwen2.5-vl-7b that achieves 91.7% on humanity's last exam",
+    description:
+      "a 7b vision-language model fine-tuned on humanity's last exam to demonstrate benchmark contamination",
+    figure: "aura",
   },
   {
     name: "typeset",
     href: "https://www.typeset.im",
-    description: "ai-powered collaborative online latex editor",
+    description:
+      "an ai-powered collaborative latex editor",
+    figure: "typeset",
   },
   {
     name: "resnet",
     href: "https://github.com/edzhuang/resnet",
-    description: "pytorch implementation of deep residual learning for image recognition",
+    description:
+      "a pytorch implementation of deep residual learning for image recognition",
+    figure: "resnet",
   },
   {
     name: "pethsapp",
     href: "https://www.tsac.ca/pethsapp",
-    description: "react native school app for announcements and event updates",
+    description: "a react native app for school announcements and events",
+    figure: "pethsapp",
   },
   {
     name: "air hockey ai",
     href: "https://edzhuang.itch.io/air-hockey-ai",
-    description: "reinforcement learning agent trained to play air hockey",
+    description:
+      "a reinforcement learning agent trained to play air hockey",
+    figure: "air-hockey",
   },
 ];

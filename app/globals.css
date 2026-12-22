@@ -2,41 +2,65 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* One blue accent, lighter on black so thin dotted lines stay legible. */
 :root {
-  --background: #fafafa;
-  --foreground: #171717;
-  --muted: #4d4d4d;
+  color-scheme: light;
+  --background: #ffffff;
+  --surface: #f6f6f6;
+  --surface-hover: #f0f0f0;
+  --foreground: #0a0a0a;
+  --muted: #666666;
+  --rule: #e4e4e4;
+  --dot: #1a1a1a;
+  --faint: #c4c4c4;
+  --accent: #0b4fe0;
 }
 
 .dark {
+  color-scheme: dark;
   --background: #000000;
-  --foreground: #ededed;
-  --muted: #a1a1a1;
+  --surface: #0f0f0f;
+  --surface-hover: #161616;
+  --foreground: #f5f5f5;
+  --muted: #949494;
+  --rule: #222222;
+  --dot: #c8c8c8;
+  --faint: #464646;
+  --accent: #3d86ff;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-host-grotesk);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: clip;
 }
 
-.animated-underline {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  background-size: 0% 1px;
-  transition: background-size 0.3s ease-out, color 0.2s ease-out;
-  padding-bottom: 2px;
+::selection {
+  background: var(--accent);
+  color: var(--background);
 }
 
-.animated-underline:hover {
-  background-size: 100% 1px;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* The surface runs past the canvas, so fade it out before it is cut off. */
+.landscape-mask {
+  mask-image:
+    linear-gradient(to right, transparent, black 14%, black 86%, transparent),
+    linear-gradient(to bottom, black 82%, transparent 98%);
+  mask-composite: intersect;
 }
