@@ -12,11 +12,11 @@ export function ThemeToggle() {
         const isDark = document.documentElement.classList.contains("dark");
         setTheme(isDark ? "light" : "dark");
       }}
-      className="text-muted hover:text-foreground transition-colors cursor-pointer"
+      className="button quiet icon"
       aria-label="toggle theme"
     >
-      <Sun className="size-5 dark:hidden" />
-      <Moon className="hidden size-5 dark:block" />
+      <Sun className="size-4 dark:hidden" />
+      <Moon className="hidden size-4 dark:block" />
     </button>
   );
 }
