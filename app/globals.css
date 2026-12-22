@@ -2,34 +2,28 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Two inks, maroon and rose, and one marker colour for whatever is moving. */
 :root {
   color-scheme: light;
-  --page: #f3f4f4;
+  --page: #f3f5f7;
   --card: #ffffff;
-  --ground: var(--page);
-  --ink: #0b0b0d;
-  --muted: #5c5f63;
-  --line: #d9dbdd;
-  --button: #e2e4e5;
-  --field-lo: #8f1d4f;
-  --field-hi: #ff4668;
-  --mark: #0b0b0d;
-  --tick: #ff4668;
+  --ink: #000000;
+  --muted: #5d6167;
+  --line: #dadde1;
+  --button: #e0e2e5;
+  --blue: #2a6bff;
+  --red: #ff3b30;
 }
 
 .dark {
   color-scheme: dark;
-  --page: #09090b;
-  --card: #131316;
-  --ink: #f4f4f5;
-  --muted: #9b9ea4;
-  --line: #29292e;
-  --button: #232327;
-  --field-lo: #b63e74;
-  --field-hi: #ff8297;
-  --mark: #ffd9a0;
-  --tick: #ff8297;
+  --page: #000000;
+  --card: #0f1012;
+  --ink: #ffffff;
+  --muted: #979ba3;
+  --line: #26282c;
+  --button: #1f2124;
+  --blue: #2f6dff;
+  --red: #ff4a3d;
 }
 
 @theme inline {
@@ -52,12 +46,12 @@ body {
 
 @layer base {
   :focus-visible {
-    outline: 2px solid var(--tick);
+    outline: 2px solid var(--blue);
     outline-offset: 3px;
   }
   ::selection {
-    background: var(--field-hi);
-    color: #0b0b0d;
+    background: var(--blue);
+    color: #ffffff;
   }
   h1,
   h2,
@@ -77,9 +71,6 @@ body {
   .grow {
     flex: 1;
   }
-  .muted {
-    color: var(--muted);
-  }
 
   /* a hairline that starts with a tick of colour */
   .rule {
@@ -93,8 +84,7 @@ body {
     left: 0;
     width: 10px;
     height: 1px;
-    background: var(--tick);
-    transition: width 0.7s cubic-bezier(0.2, 0.7, 0.1, 1);
+    background: var(--red);
   }
 
   .button {
@@ -118,8 +108,8 @@ body {
     color: var(--page);
   }
   .button.solid:hover {
-    background: var(--field-hi);
-    color: #0b0b0d;
+    background: var(--blue);
+    color: #ffffff;
   }
   .button.quiet {
     background: var(--button);
@@ -171,156 +161,78 @@ body {
 
   .hero {
     position: relative;
-    height: calc(100svh - 68px);
-    min-height: 560px;
-    max-height: 940px;
+    height: min(76svh, 720px);
+    min-height: 480px;
     overflow: hidden;
-    cursor: crosshair;
   }
   .hero-field {
     position: absolute;
-    inset: 0;
+    inset: 190px 0 0;
     width: 100%;
-    height: 100%;
+    height: calc(100% - 190px);
+    mask-image: linear-gradient(to right, transparent, #000 50%);
   }
   .hero .wrap {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    padding-top: 40px;
-    pointer-events: none;
+    padding-top: 48px;
   }
   .hero h1,
   .hero .role {
-    font-size: clamp(44px, 6vw, 84px);
-    line-height: 1.02;
-    letter-spacing: -0.045em;
+    font-size: clamp(36px, 4vw, 52px);
+    line-height: 1.12;
+    letter-spacing: -0.04em;
   }
   .hero .role {
+    margin-bottom: 26px;
     color: var(--muted);
-    margin-bottom: 32px;
-  }
-  .hero-foot {
-    margin-top: auto;
-    padding-bottom: 28px;
-  }
-  .hero-foot p {
-    width: fit-content;
-    max-width: 25em;
-    margin-top: 16px;
-    padding: 4px 10px;
-    margin-left: -10px;
-    background: var(--page);
-    font-size: 18px;
-    text-wrap: pretty;
-  }
-  .hero-readout {
-    position: absolute;
-    right: max(40px, calc(50vw - 616px));
-    bottom: 28px;
-    padding: 4px 0 4px 10px;
-    background: var(--page);
-    color: var(--muted);
-    font-size: 15px;
-    font-variant-numeric: tabular-nums;
-    pointer-events: none;
-  }
-  .hero-readout:empty {
-    display: none;
   }
 
   section {
-    padding-top: 136px;
+    padding-top: 112px;
   }
   h2 {
-    margin-bottom: 28px;
-    font-size: clamp(34px, 3.6vw, 48px);
-    line-height: 1.1;
-    letter-spacing: -0.04em;
+    margin-bottom: 24px;
+    font-size: clamp(28px, 2.6vw, 34px);
+    line-height: 1.2;
+    letter-spacing: -0.035em;
   }
   h3 {
-    font-size: 26px;
-    line-height: 1.2;
-    letter-spacing: -0.025em;
+    font-size: 21px;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+  h3 a {
+    transition: color 0.2s;
+  }
+  h3 a:hover {
+    color: var(--blue);
   }
 
   .job {
     display: grid;
-    grid-template-columns: 3fr 4fr 4fr;
-    gap: 40px;
-    padding-block: 32px 48px;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) 11em;
+    align-items: baseline;
+    gap: 4px 32px;
+    padding-block: 22px;
   }
-  .job:hover::before {
-    width: 100%;
-  }
-  .job h3 {
-    margin-bottom: 8px;
-  }
-  .job h3 a {
-    background: linear-gradient(var(--tick), var(--tick)) 0 100% / 0 1px no-repeat;
-    transition: background-size 0.3s;
-  }
-  .job h3 a:hover {
-    background-size: 100% 1px;
+  .job p {
+    color: var(--muted);
   }
   .job .date {
+    text-align: right;
     font-variant-numeric: tabular-nums;
-  }
-  .job .about {
-    max-width: 30em;
-    padding-top: 4px;
-    font-size: 17px;
-    text-wrap: pretty;
-  }
-  .job-field {
-    width: 100%;
-    height: 176px;
   }
 
   .projects {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1px;
   }
   .project {
-    --ground: var(--card);
     position: relative;
-    display: flex;
-    flex-direction: column;
-    grid-column: span 3;
-    min-height: 460px;
+    min-height: 212px;
+    padding: 24px;
     background: var(--card);
-    overflow: hidden;
-  }
-  .project.full {
-    grid-column: 1 / -1;
-    min-height: 420px;
-  }
-  .project.third {
-    grid-column: span 2;
-  }
-  .project.rest {
-    grid-column: span 4;
-  }
-  .project.third .project-text {
-    min-height: 160px;
-  }
-  .project-field {
-    flex: 1;
-    width: 100%;
-    min-height: 0;
-    height: 300px;
-  }
-  .project-text {
-    min-height: 148px;
-    padding: 20px 28px 28px;
-  }
-  .project-text p {
-    max-width: 34em;
-    margin-top: 8px;
-    color: var(--muted);
-    text-wrap: pretty;
   }
   .project h3 a {
     display: flex;
@@ -328,121 +240,68 @@ body {
     justify-content: space-between;
   }
   .project h3 svg {
-    width: 22px;
-    height: 22px;
+    width: 18px;
+    height: 18px;
     stroke-width: 1.5;
-    transition:
-      transform 0.3s cubic-bezier(0.2, 0.7, 0.1, 1),
-      color 0.2s;
+    color: var(--muted);
   }
-  .project h3 a:hover svg,
-  .project[data-field-host]:hover h3 svg {
-    transform: translate(3px, -3px);
-    color: var(--tick);
+  .project p {
+    max-width: 24em;
+    margin-top: 10px;
+    color: var(--muted);
+    text-wrap: pretty;
   }
-  /* the whole card is the link, except where the picture is a game */
-  .project[data-field-host] h3 a::after {
+  /* the whole card is the link */
+  .project h3 a::after {
     content: "";
     position: absolute;
     inset: 0;
   }
-  .project h3 a:focus-visible {
-    outline-offset: 6px;
-  }
 
-  /* the one card that runs in the opposite theme */
-  .project.full {
-    --card: #0b0b0d;
-    --ink: #f4f4f5;
-    --muted: #a3a6ab;
-    --field-lo: #a8326a;
-    --field-hi: #ff7a90;
-    --tick: #ff7a90;
+  .project.featured {
+    --ink: #ffffff;
+    --muted: #a0a4ab;
+    --blue: #2f6dff;
+    --red: #ff4a3d;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    grid-column: 1 / -1;
+    min-height: 300px;
+    background: #000000;
     color: var(--ink);
+    overflow: hidden;
   }
-  .dark .project.full {
-    --card: #f3f4f4;
-    --ink: #0b0b0d;
-    --muted: #5c5f63;
-    --field-lo: #8f1d4f;
-    --field-hi: #ff4668;
-    --tick: #ff4668;
+  .dark .project.featured {
+    background: var(--card);
   }
-  .project.full .project-field {
+  .featured h3 a {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+  .featured-field {
     position: absolute;
     inset: 0 0 0 auto;
-    width: 68%;
+    width: 60%;
     height: 100%;
-    mask-image: linear-gradient(to right, transparent, #000 40%);
-  }
-  .project.full .project-text {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    justify-content: space-between;
-    max-width: 440px;
-    padding-top: 28px;
-  }
-  .project.full h3 {
-    font-size: clamp(40px, 5vw, 68px);
-    line-height: 1;
-    letter-spacing: -0.045em;
-  }
-  .project.full h3 a {
-    justify-content: flex-start;
-    gap: 14px;
-  }
-  .project.full h3 svg {
-    width: 30px;
-    height: 30px;
-  }
-  .project.full p {
-    position: relative;
-    font-size: 18px;
-    pointer-events: none;
-  }
-
-  .project.rest .project-field {
-    display: flex;
-    flex-direction: column;
-    height: auto;
-    padding: 28px 28px 0;
-  }
-  .rink {
-    display: block;
-    width: 100%;
-    height: 288px;
-    cursor: none;
-    touch-action: pan-y;
-  }
-  .score {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 10px;
-    font-size: 15px;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-  }
-  .score span span {
-    color: var(--ink);
+    mask-image: linear-gradient(to right, transparent, #000 45%);
   }
 
   footer {
-    padding-top: 160px;
+    padding-top: 128px;
     padding-bottom: 40px;
   }
   .mail {
     display: block;
     width: fit-content;
-    margin-bottom: 36px;
-    font-size: clamp(24px, 6.4vw, 88px);
-    line-height: 1.1;
-    letter-spacing: -0.045em;
-    background: linear-gradient(var(--tick), var(--tick)) 0 100% / 0 2px no-repeat;
-    transition: background-size 0.6s cubic-bezier(0.2, 0.7, 0.1, 1);
+    margin-bottom: 24px;
+    font-size: clamp(24px, 2.6vw, 34px);
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+    transition: color 0.2s;
   }
   .mail:hover {
-    background-size: 100% 2px;
+    color: var(--blue);
   }
   .foot {
     display: flex;
@@ -456,19 +315,15 @@ body {
     gap: 8px;
   }
 
-  @media (max-width: 860px) {
-    .job {
-      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  @media (max-width: 960px) {
+    .projects {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .job-field {
-      grid-column: 1 / -1;
-      height: 150px;
+    .project {
+      min-height: 168px;
     }
-    .project,
-    .project.third,
-    .project.rest {
-      grid-column: 1 / -1;
-      min-height: 400px;
+    .project.featured p {
+      max-width: 19em;
     }
   }
 
@@ -489,65 +344,43 @@ body {
       padding-inline: 10px;
     }
     .hero .wrap {
-      padding-top: 24px;
+      padding-top: 28px;
     }
-    .hero-foot p {
-      max-width: 19em;
-      font-size: 16px;
-    }
-    .hero-foot {
-      padding-bottom: 56px;
-    }
-    .hero-readout {
-      right: auto;
-      left: 10px;
-      bottom: 24px;
+    .hero-field {
+      inset: 150px 0 0;
+      height: calc(100% - 150px);
+      mask-image: none;
     }
     section {
-      padding-top: 96px;
+      padding-top: 88px;
     }
     .job {
       grid-template-columns: minmax(0, 1fr);
-      gap: 20px;
     }
-    .project-text,
-    .project.third .project-text {
+    .job .date {
+      text-align: left;
+    }
+    .projects {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .project {
       min-height: 0;
-      padding-inline: 20px;
+      padding: 20px 20px 24px;
     }
-    .project.full {
+    .project.featured p {
+      max-width: none;
+    }
+    .project.featured {
       min-height: 0;
+      justify-content: flex-end;
+      padding-top: 260px;
     }
-    .project.full .project-field {
-      position: relative;
+    .featured-field {
+      inset: 0;
       width: 100%;
-      height: 300px;
-      flex: none;
+      height: 250px;
       mask-image: none;
     }
-    .project.full .project-text {
-      gap: 16px;
-    }
-    .project.rest .project-field {
-      padding: 20px 20px 0;
-    }
-    .rink {
-      height: 460px;
-    }
-    footer {
-      padding-top: 112px;
-    }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
   }
 }
 

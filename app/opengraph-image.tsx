@@ -1,25 +1,22 @@
 import { ImageResponse } from "next/og";
-import { COS, DEPTH, HALF, MID, SIN, loss } from "@/components/fields/surface";
+import { LINES, isRed, opacity, stagger, wave } from "@/components/fields/wave";
 
 export const alt = "eddie zhuang, cs @ mcmaster";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/** The hero's loss surface, frozen as an SVG. */
-function surface() {
-  const project = (x: number, z: number) => {
-    const depth = 4.65 + x * SIN + (z - MID) * COS;
-    const px = 640 + (890 * (x * COS - (z - MID) * SIN)) / depth;
-    const py = 150 + (890 * (2.15 - loss(x, z, 4))) / depth;
-    return `${px.toFixed(1)} ${py.toFixed(1)}`;
-  };
-  const lines = Array.from({ length: 64 }, (_, j) => {
-    const z = (j / 63) * DEPTH;
-    const points = Array.from({ length: 90 }, (_, i) => project(-HALF + (i / 89) * HALF * 2, z));
-    const fade = Math.min(1, (MID - Math.abs(z - MID)) / 0.6 + 0.08);
-    return `<path d="M${points.join("L")}" stroke="${j % 6 === 5 ? "#ff8297" : "#c4457d"}" stroke-opacity="${(fade * 0.9).toFixed(2)}"/>`;
+/** The drawing from the top of the page, as an SVG. */
+function drawing() {
+  const paths = Array.from({ length: LINES }, (_, j) => {
+    const v = j / (LINES - 1);
+    const points = Array.from({ length: 121 }, (_, i) => {
+      const y = 190 + wave(i / 120, v, 8) * 440;
+      return `${i * 10} ${y.toFixed(1)}`;
+    });
+    const color = isRed(j) ? "#ff4a3d" : "#2f6dff";
+    return `<path d="M${points.join("L")}" stroke="${color}" stroke-opacity="${opacity(v).toFixed(2)}" stroke-dashoffset="${(stagger(j) * 10).toFixed(1)}"/>`;
   });
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="none" stroke-width="1.3" stroke-dasharray="5 5">${lines.join("")}</svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="none" stroke-width="1.3" stroke-dasharray="5 5"><mask id="m"><linearGradient id="g"><stop stop-color="#000"/><stop offset=".5" stop-color="#fff"/></linearGradient><rect width="1200" height="630" fill="url(#g)"/></mask><g mask="url(#m)">${paths.join("")}</g></svg>`;
   return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
 }
 
@@ -39,23 +36,23 @@ export default async function Image() {
           display: "flex",
           flexDirection: "column",
           padding: "56px 72px",
-          backgroundColor: "#09090b",
-          color: "#f4f4f5",
-          fontSize: 92,
+          backgroundColor: "#000000",
+          color: "#ffffff",
+          fontSize: 76,
           lineHeight: 1.05,
           fontFamily: "Host Grotesk",
           letterSpacing: "-0.045em",
         }}
       >
         <img
-          src={surface()}
+          src={drawing()}
           alt=""
           width={1200}
           height={630}
           style={{ position: "absolute", top: 0, left: 0 }}
         />
         <div style={{ position: "relative" }}>eddie zhuang</div>
-        <div style={{ position: "relative", color: "#9b9ea4" }}>cs @ mcmaster</div>
+        <div style={{ position: "relative", color: "#979ba3" }}>cs @ mcmaster</div>
       </div>
     ),
     {
