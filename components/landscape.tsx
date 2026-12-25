@@ -9,19 +9,11 @@ import {
   luminance,
   swell,
 } from "@/lib/landscape";
-import {
-  type Climber,
-  climberDots,
-  createClimber,
-  isDone,
-  stillMoment,
-} from "@/lib/climbers";
 
 const COLUMNS = 340;
 const ROWS = 72;
 const LEVELS = 14;
 const RISE_SECONDS = 3;
-const FIELD_OPACITY = 0.6;
 
 // Resting heights are computed once and dots are grouped by brightness, which
 // keeps each frame down to a handful of fill styles.
@@ -57,8 +49,6 @@ export function Landscape({ className }: { className?: string }) {
     let width = 0;
     let heightPx = 0;
     let dotColor = "";
-    let accentColor = "";
-    let climbers: Climber[] = [];
     let frame = 0;
     let visible = true;
     let last = 0;
@@ -73,7 +63,7 @@ export function Landscape({ className }: { className?: string }) {
       ctx.clearRect(0, 0, width, heightPx);
       ctx.fillStyle = dotColor;
       levels.forEach((points, level) => {
-        ctx.globalAlpha = (FIELD_OPACITY * (level + 1)) / LEVELS;
+        ctx.globalAlpha = (level + 1) / LEVELS;
         for (const { x, y, h } of points) {
           const { sx, sy, depth } = project(
             x,
@@ -85,48 +75,12 @@ export function Landscape({ className }: { className?: string }) {
           ctx.fillRect(sx - size / 2, sy - size / 2, size, size);
         }
       });
-
-      ctx.fillStyle = accentColor;
-      for (const climber of climbers) {
-        const moment = motion.matches ? stillMoment(climber) : clock;
-        for (const { x, y, alpha, scale } of climberDots(climber, moment)) {
-          const h = rise * (height(x, y) + swell(x, y, clock));
-          const { sx, sy, depth } = project(x, y, h);
-          ctx.globalAlpha = alpha;
-          ctx.beginPath();
-          ctx.arc(sx, sy, (scale * 17) / depth, 0, 2 * Math.PI);
-          ctx.fill();
-        }
-      }
-    };
-
-    // Keep a few climbers going, each starting at its own time.
-    const updateClimbers = () => {
-      const project = createCamera(width, heightPx, 0.1);
-      const onScreen = ({ x, y }: { x: number; y: number }) => {
-        const { sx, sy } = project(x, y);
-        return (
-          sx > width * 0.08 &&
-          sx < width * 0.92 &&
-          sy > 0 &&
-          sy < heightPx * 0.8
-        );
-      };
-      const count = width < 640 ? 2 : 5;
-      const first = climbers.length === 0;
-      climbers = climbers.filter((climber) => !isDone(climber, clock));
-      for (let i = climbers.length; i < count; i++) {
-        const delay = first ? 2 + i * 2.5 : 1 + Math.random() * 3;
-        const climber = createClimber(clock + delay, climbers, onScreen);
-        if (climber) climbers.push(climber);
-      }
     };
 
     const tick = (now: number) => {
       // A frame can be stamped slightly before `last` was read, so clamp at zero.
       clock += Math.min(0.05, Math.max(0, (now - last) / 1000));
       last = now;
-      updateClimbers();
       draw();
       frame = requestAnimationFrame(tick);
     };
@@ -142,9 +96,9 @@ export function Landscape({ className }: { className?: string }) {
     };
 
     const readColor = () => {
-      const style = getComputedStyle(document.documentElement);
-      dotColor = style.getPropertyValue("--dot").trim();
-      accentColor = style.getPropertyValue("--accent").trim();
+      dotColor = getComputedStyle(document.documentElement)
+        .getPropertyValue("--dot")
+        .trim();
     };
 
     const resize = () => {
@@ -155,7 +109,6 @@ export function Landscape({ className }: { className?: string }) {
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(heightPx * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      updateClimbers();
       draw();
     };
 
