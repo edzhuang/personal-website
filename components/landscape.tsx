@@ -13,7 +13,6 @@ import {
 const COLUMNS = 340;
 const ROWS = 72;
 const LEVELS = 14;
-const RISE_SECONDS = 3;
 
 // Resting heights are computed once and dots are grouped by brightness, which
 // keeps each frame down to a handful of fill styles.
@@ -55,21 +54,13 @@ export function Landscape({ className }: { className?: string }) {
     let clock = 0;
 
     const draw = () => {
-      const yaw = 0.1 + 0.08 * Math.sin(clock / 14);
-      const project = createCamera(width, heightPx, yaw);
-      // On load the surface swells up from flat while CSS fades it in.
-      const t = motion.matches ? 1 : Math.min(1, clock / RISE_SECONDS);
-      const rise = t * t * (3 - 2 * t);
+      const project = createCamera(width, heightPx);
       ctx.clearRect(0, 0, width, heightPx);
       ctx.fillStyle = dotColor;
       levels.forEach((points, level) => {
         ctx.globalAlpha = (level + 1) / LEVELS;
         for (const { x, y, h } of points) {
-          const { sx, sy, depth } = project(
-            x,
-            y,
-            rise * (h + swell(x, y, clock)),
-          );
+          const { sx, sy, depth } = project(x, y, h + swell(x, y, clock));
           if (sx < 0 || sx > width || sy < 0 || sy > heightPx) continue;
           const size = 7.6 / depth;
           ctx.fillRect(sx - size / 2, sy - size / 2, size, size);
@@ -115,7 +106,6 @@ export function Landscape({ className }: { className?: string }) {
     readColor();
     resize();
     update();
-    canvas.dataset.ready = "";
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
@@ -124,18 +114,12 @@ export function Landscape({ className }: { className?: string }) {
       update();
     });
     visibility.observe(canvas);
-    const theme = new MutationObserver(() => {
-      readColor();
-      draw();
-    });
-    theme.observe(document.documentElement, { attributeFilter: ["class"] });
     motion.addEventListener("change", update);
 
     return () => {
       cancelAnimationFrame(frame);
       resizeObserver.disconnect();
       visibility.disconnect();
-      theme.disconnect();
       motion.removeEventListener("change", update);
     };
   }, []);

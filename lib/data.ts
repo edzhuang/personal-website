@@ -1,10 +1,32 @@
 import type { figures } from "@/components/figures";
 
+const SOTI = "https://soti.net";
+const BOND = "https://bondbl.com";
+const MCMASTER = "https://mcmaster.ca";
+
+/** Text, with links written as { label, href }. */
+export const intro: (string | { label: string; href: string })[] = [
+  "i'm eddie, a computer science student at ",
+  { label: "mcmaster university", href: MCMASTER },
+  ". i've worked on device management software at ",
+  { label: "soti", href: SOTI },
+  ", built llm tooling at ",
+  { label: "bond brand loyalty", href: BOND },
+  ", and researched reinforcement learning at mcmaster.",
+];
+
+export const links = [
+  { label: "github", href: "https://github.com/edzhuang" },
+  { label: "linkedin", href: "https://www.linkedin.com/in/eddie-zhuang" },
+  { label: "x", href: "https://x.com/edzhuan" },
+  { label: "email", href: "mailto:zhuang.eddie@gmail.com" },
+];
+
 export const experiences = [
   {
     title: "software developer intern",
     company: "soti",
-    companyHref: "https://soti.net",
+    companyHref: SOTI,
     date: "sep – dec 2026",
     description:
       "worked on the apple device side of mobicontrol, soti's device management platform, using .net and angular",
@@ -12,7 +34,7 @@ export const experiences = [
   {
     title: "ai engineer intern",
     company: "bond brand loyalty",
-    companyHref: "https://bondbl.com",
+    companyHref: BOND,
     date: "may – aug 2026",
     description:
       "built internal llm tooling, including a multi-model assistant, a text classification service, and semantic search over slides",
@@ -20,7 +42,7 @@ export const experiences = [
   {
     title: "undergraduate research assistant",
     company: "mcmaster university",
-    companyHref: "https://mcmaster.ca",
+    companyHref: MCMASTER,
     date: "may – aug 2024",
     description:
       "conducted nserc-funded research on genetic algorithms for reinforcement learning, contributing to a c++ codebase",
@@ -33,6 +55,13 @@ export const projects: {
   description: string;
   figure: keyof typeof figures;
 }[] = [
+  {
+    name: "grader-writing",
+    href: "/grader-writing",
+    description:
+      "a reinforcement learning environment that teaches a model to write graders for coding tasks",
+    figure: "grader-writing",
+  },
   {
     name: "aura-1",
     href: "https://huggingface.co/edzhuang/aura-1",

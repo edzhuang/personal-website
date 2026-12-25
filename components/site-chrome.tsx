@@ -1,0 +1,41 @@
+const WEBRING_URL = "https://mac-csse-webring.vercel.app/";
+const MY_SITE = "eddiezhuang.com";
+
+export const container = "mx-auto w-full max-w-[1088px] px-5 sm:px-8";
+
+export function SiteFooter() {
+  return (
+    <footer className="mt-28 pb-10 sm:mt-36">
+      <div className="h-px bg-rule" />
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+        <p className="text-muted">
+          &copy; {new Date().getFullYear()} eddie zhuang
+        </p>
+        <div className="flex items-center gap-3 text-muted">
+          <a
+            href={`${WEBRING_URL}#${MY_SITE}?nav=prev`}
+            className="transition-colors hover:text-foreground"
+            aria-label="previous site in the webring"
+          >
+            &larr;
+          </a>
+          <a href={WEBRING_URL} title="mcmaster cs & se webring">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`${WEBRING_URL}assets/Uni_mcmaster_logo.svg.png`}
+              alt="mcmaster cs & se webring"
+              className="block h-5 w-auto grayscale invert"
+            />
+          </a>
+          <a
+            href={`${WEBRING_URL}#${MY_SITE}?nav=next`}
+            className="transition-colors hover:text-foreground"
+            aria-label="next site in the webring"
+          >
+            &rarr;
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}

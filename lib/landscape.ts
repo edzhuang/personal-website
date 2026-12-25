@@ -27,22 +27,18 @@ export function swell(x: number, y: number, seconds: number) {
   return 0.09 * Math.sin(0.9 * x + 0.7 * y - 0.32 * seconds);
 }
 
-export function createCamera(width: number, heightPx: number, yaw: number) {
+export function createCamera(width: number, heightPx: number) {
   const pitch = 0.44;
   const distance = 6.4;
   const focal = heightPx * 1.75;
-  const cosYaw = Math.cos(yaw);
-  const sinYaw = Math.sin(yaw);
   const cosPitch = Math.cos(pitch);
   const sinPitch = Math.sin(pitch);
 
   return (x: number, y: number, h = height(x, y)): Projected => {
-    const xr = x * cosYaw - y * sinYaw;
-    const yr = x * sinYaw + y * cosYaw;
-    const depth = distance + yr * cosPitch - h * sinPitch;
-    const up = h * cosPitch + yr * sinPitch;
+    const depth = distance + y * cosPitch - h * sinPitch;
+    const up = h * cosPitch + y * sinPitch;
     return {
-      sx: width / 2 + (focal * xr) / depth,
+      sx: width / 2 + (focal * x) / depth,
       sy: heightPx * 0.52 - (focal * up) / depth,
       depth,
     };

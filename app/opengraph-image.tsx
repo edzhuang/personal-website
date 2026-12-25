@@ -12,7 +12,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 function landscape(width: number, heightPx: number) {
-  const project = createCamera(width, heightPx, 0.1);
+  const project = createCamera(width, heightPx);
   const levels: string[] = Array(10).fill("");
   for (let y = -EXTENT_Y; y <= EXTENT_Y; y += 0.075) {
     for (let x = -EXTENT_X; x <= EXTENT_X; x += 0.06) {
