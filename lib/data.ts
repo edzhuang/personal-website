@@ -34,6 +34,13 @@ export const projects: {
   figure: keyof typeof figures;
 }[] = [
   {
+    name: "grader-writing",
+    href: "/grader-writing",
+    description:
+      "a reinforcement learning environment that teaches a model to write graders for coding tasks",
+    figure: "grader-writing",
+  },
+  {
     name: "aura-1",
     href: "https://huggingface.co/edzhuang/aura-1",
     description:

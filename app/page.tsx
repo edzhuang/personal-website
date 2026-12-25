@@ -1,52 +1,13 @@
+import Link from "next/link";
 import { figures } from "@/components/figures";
 import { Landscape } from "@/components/landscape";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { container, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { experiences, projects } from "@/lib/data";
-
-const WEBRING_URL = "https://mac-csse-webring.vercel.app/";
-const MY_SITE = "eddiezhuang.com";
-const EMAIL = "zhuang.eddie@gmail.com";
-
-const links = [
-  { href: "https://github.com/edzhuang", label: "github" },
-  { href: "https://www.linkedin.com/in/eddie-zhuang", label: "linkedin" },
-  { href: "https://x.com/edzhuan", label: "x" },
-];
-
-const container = "mx-auto w-full max-w-[1088px] px-5 sm:px-8";
-const quietLink = "text-muted transition-colors hover:text-foreground";
 
 export default function Home() {
   return (
     <main className="relative isolate text-sm leading-6">
-      <header className={`${container} pt-10 sm:pt-16`}>
-        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
-          <div>
-            <p className="text-muted">cs @ mcmaster</p>
-            <h1 className="text-[2rem] leading-10 font-medium tracking-[-0.02em]">
-              eddie zhuang
-            </h1>
-          </div>
-          <nav aria-label="links" className="flex items-center gap-5 pb-1.5">
-            {links.map(({ href, label }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={quietLink}
-              >
-                {label}
-              </a>
-            ))}
-            <a href={`mailto:${EMAIL}`} className={quietLink}>
-              email
-            </a>
-            <ThemeToggle />
-          </nav>
-        </div>
-        <div className="mt-4 h-px bg-rule" />
-      </header>
+      <SiteHeader home />
 
       <Landscape className="landscape-mask pointer-events-none absolute inset-x-0 top-36 -z-10 h-[290px] w-full opacity-0 transition-opacity duration-[2000ms] ease-out data-ready:opacity-60 sm:top-24 sm:h-[400px]" />
 
@@ -91,13 +52,16 @@ export default function Home() {
           <div className="grid gap-px md:grid-cols-2">
             {projects.map((project, index) => {
               const Drawing = figures[project.figure];
-              const featured = index === 0;
+              const featured = index < 2;
+              const external = !project.href.startsWith("/");
               return (
-                <a
+                <Link
                   key={project.name}
                   href={project.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...(external && {
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                  })}
                   className={`flex flex-col justify-between gap-x-8 gap-y-10 bg-surface p-6 transition-colors hover:bg-surface-hover focus-visible:-outline-offset-2 ${
                     featured
                       ? "md:col-span-2 lg:flex-row"
@@ -119,44 +83,13 @@ export default function Home() {
                   >
                     <Drawing />
                   </div>
-                </a>
+                </Link>
               );
             })}
           </div>
         </section>
 
-        <footer className="mt-28 pb-10 sm:mt-36">
-          <div className="h-px bg-rule" />
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
-            <p className="text-muted">
-              &copy; {new Date().getFullYear()} eddie zhuang
-            </p>
-            <div className="flex items-center gap-3 text-muted">
-              <a
-                href={`${WEBRING_URL}#${MY_SITE}?nav=prev`}
-                className="transition-colors hover:text-foreground"
-                aria-label="previous site in the webring"
-              >
-                &larr;
-              </a>
-              <a href={WEBRING_URL} title="mcmaster cs & se webring">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={`${WEBRING_URL}assets/Uni_mcmaster_logo.svg.png`}
-                  alt="mcmaster cs & se webring"
-                  className="block h-5 w-auto grayscale dark:invert"
-                />
-              </a>
-              <a
-                href={`${WEBRING_URL}#${MY_SITE}?nav=next`}
-                className="transition-colors hover:text-foreground"
-                aria-label="next site in the webring"
-              >
-                &rarr;
-              </a>
-            </div>
-          </div>
-        </footer>
+        <SiteFooter />
       </div>
     </main>
   );

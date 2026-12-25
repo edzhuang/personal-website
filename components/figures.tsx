@@ -1,6 +1,8 @@
 // One dotted drawing per project. Each is a single static SVG path per tone:
 // zero-length segments with round caps render as dots.
 
+import { graderScores } from "@/lib/grader-scores";
+
 type Dot = [number, number];
 
 const toPath = (dots: Dot[]) =>
@@ -68,6 +70,46 @@ function arc(
     const a = from + ((to - from) * i) / n;
     return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)];
   });
+}
+
+/**
+ * Every grader the model wrote for the held-out tasks, one row per task: before
+ * training on the left, after on the right. A larger dot is a higher score.
+ */
+function GraderWriting() {
+  const pitch = 12;
+  const gap = 24;
+  const tries = 24;
+  const zeros: Dot[] = [];
+  const bySize = new Map<number, Dot[]>();
+  graderScores.forEach(({ before, after }, row) => {
+    [before, after].forEach((scores, half) => {
+      scores.forEach((score, i) => {
+        const dot: Dot = [
+          pitch / 2 + half * (tries * pitch + gap) + i * pitch,
+          pitch / 2 + row * pitch,
+        ];
+        if (score === 0) {
+          zeros.push(dot);
+          return;
+        }
+        // Area, not width, follows the score.
+        const size = Math.round((2 + 9 * Math.sqrt(score / 100)) * 2) / 2;
+        bySize.set(size, [...(bySize.get(size) ?? []), dot]);
+      });
+    });
+  });
+  return (
+    <Figure
+      width={2 * tries * pitch + gap}
+      height={graderScores.length * pitch}
+    >
+      <Dots dots={zeros} tone="dot" size={2} />
+      {[...bySize].map(([size, dots]) => (
+        <Dots key={size} dots={dots} tone="accent" size={size} />
+      ))}
+    </Figure>
+  );
 }
 
 /** Every question in the exam, with the 208 it still got wrong picked out. */
@@ -208,6 +250,7 @@ function AirHockey() {
 }
 
 export const figures = {
+  "grader-writing": GraderWriting,
   aura: Aura,
   typeset: Typeset,
   resnet: ResNet,
