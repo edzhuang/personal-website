@@ -1,7 +1,16 @@
 import type { figures } from "@/components/figures";
 
-export const intro =
-  "interested in reinforcement learning and language models. previously interned at soti and bond brand loyalty.";
+const SOTI = "https://soti.net";
+const BOND = "https://bondbl.com";
+
+/** Text, with links written as { label, href }. */
+export const intro: (string | { label: string; href: string })[] = [
+  "interested in reinforcement learning and language models. previously interned at ",
+  { label: "soti", href: SOTI },
+  " and ",
+  { label: "bond brand loyalty", href: BOND },
+  ".",
+];
 
 export const links = [
   { href: "https://github.com/edzhuang", label: "github" },
@@ -14,7 +23,7 @@ export const experiences = [
   {
     title: "software developer intern",
     company: "soti",
-    companyHref: "https://soti.net",
+    companyHref: SOTI,
     date: "sep – dec 2026",
     description:
       "worked on the apple device side of mobicontrol, soti's device management platform, using .net and angular",
@@ -22,7 +31,7 @@ export const experiences = [
   {
     title: "ai engineer intern",
     company: "bond brand loyalty",
-    companyHref: "https://bondbl.com",
+    companyHref: BOND,
     date: "may – aug 2026",
     description:
       "built internal llm tooling, including a multi-model assistant, a text classification service, and semantic search over slides",

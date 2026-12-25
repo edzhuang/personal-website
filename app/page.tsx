@@ -21,7 +21,21 @@ export default function Home() {
         <section aria-label="about" className="mt-60 sm:mt-80">
           <div className="h-px bg-rule" />
           <p className="mt-5 max-w-[500px] text-xl leading-8 text-pretty">
-            {intro}
+            {intro.map((part) =>
+              typeof part === "string" ? (
+                part
+              ) : (
+                <a
+                  key={part.href}
+                  href={part.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-muted decoration-1 underline-offset-4 transition-colors hover:decoration-accent"
+                >
+                  {part.label}
+                </a>
+              ),
+            )}
           </p>
           <ul className="mt-5 flex gap-5">
             {links.map(({ href, label }) => (
