@@ -114,7 +114,7 @@ export default function Home() {
                       {project.description}
                     </p>
                   </div>
-                  <div className="w-52 shrink-0 self-end">
+                  <div className="w-52 shrink-0 self-center sm:self-end">
                     <Drawing />
                   </div>
                 </Link>
