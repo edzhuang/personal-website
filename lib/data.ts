@@ -1,8 +1,5 @@
 import type { figures } from "@/components/figures";
 
-export const intro =
-  "cs student at mcmaster, interested in reinforcement learning and language models";
-
 export const experiences = [
   {
     title: "software developer intern",

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { BeforeAfter } from "@/components/before-after";
 import { GraderWritingWide } from "@/components/figures";
-import { container, SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { container, quietLink, SiteFooter } from "@/components/site-chrome";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const title = "Teaching a small model to write graders";
 const description =
@@ -24,10 +26,17 @@ const column = "mx-auto max-w-[680px]";
 export default function GraderWriting() {
   return (
     <>
-      <SiteHeader />
+      <div
+        className={`${container} flex items-center justify-between pt-6 text-sm leading-6 sm:pt-8`}
+      >
+        <Link href="/" className={quietLink}>
+          &larr; eddie zhuang
+        </Link>
+        <ThemeToggle />
+      </div>
 
       <main className={container}>
-        <figure className="mt-8 text-sm leading-6 sm:mt-10">
+        <figure className="mt-6 text-sm leading-6 sm:mt-8">
           <div className="bg-surface p-5 sm:p-10">
             <GraderWritingWide />
           </div>
@@ -310,7 +319,7 @@ export default function GraderWriting() {
         </article>
 
         <div className="text-sm leading-6">
-          <SiteFooter />
+          <SiteFooter social />
         </div>
       </main>
     </>

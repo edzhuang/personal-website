@@ -1,22 +1,30 @@
 import Link from "next/link";
 import { figures } from "@/components/figures";
 import { Landscape } from "@/components/landscape";
-import { container, SiteFooter, SiteHeader } from "@/components/site-chrome";
-import { experiences, intro, projects } from "@/lib/data";
+import { container, SiteFooter, SocialLinks } from "@/components/site-chrome";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { experiences, projects } from "@/lib/data";
 
 export default function Home() {
   return (
     <main className="relative isolate text-sm leading-6">
-      <SiteHeader />
-
-      <div className="relative">
-        <div className={`${container} pt-14 sm:pt-20`}>
-          <h1 className="max-w-[56rem] text-[2rem] leading-[1.15] font-medium tracking-[-0.025em] text-balance sm:text-[3rem]">
-            {intro}
-          </h1>
+      <header className={`${container} pt-10 sm:pt-16`}>
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+          <div>
+            <p className="text-muted">cs @ mcmaster</p>
+            <h1 className="text-[2rem] leading-10 font-medium tracking-[-0.02em]">
+              eddie zhuang
+            </h1>
+          </div>
+          <nav aria-label="links" className="flex items-center gap-5 pb-1.5">
+            <SocialLinks />
+            <ThemeToggle />
+          </nav>
         </div>
-        <Landscape className="landscape-mask pointer-events-none absolute inset-x-0 top-full -z-10 -mt-6 h-[290px] w-full opacity-0 transition-opacity duration-[2000ms] ease-out data-ready:opacity-60 sm:-mt-10 sm:h-[400px]" />
-      </div>
+        <div className="mt-4 h-px bg-rule" />
+      </header>
+
+      <Landscape className="landscape-mask pointer-events-none absolute inset-x-0 top-36 -z-10 h-[290px] w-full opacity-0 transition-opacity duration-[2000ms] ease-out data-ready:opacity-60 sm:top-24 sm:h-[400px]" />
 
       <div className={container}>
         <section className="mt-52 sm:mt-64">

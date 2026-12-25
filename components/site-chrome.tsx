@@ -1,6 +1,3 @@
-import Link from "next/link";
-import { ThemeToggle } from "@/components/theme-toggle";
-
 const WEBRING_URL = "https://mac-csse-webring.vercel.app/";
 const MY_SITE = "eddiezhuang.com";
 const EMAIL = "zhuang.eddie@gmail.com";
@@ -12,42 +9,31 @@ const links = [
 ];
 
 export const container = "mx-auto w-full max-w-[1088px] px-5 sm:px-8";
-const quietLink = "text-muted transition-colors hover:text-foreground";
+export const quietLink = "text-muted transition-colors hover:text-foreground";
 
-export function SiteHeader() {
+export function SocialLinks() {
   return (
-    <header className={`${container} text-sm leading-6`}>
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-5">
-        <Link href="/" className="font-medium">
-          eddie zhuang
-        </Link>
-        <nav
-          aria-label="links"
-          className="flex items-center gap-3.5 sm:gap-5"
+    <>
+      {links.map(({ href, label }) => (
+        <a
+          key={label}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={quietLink}
         >
-          {links.map(({ href, label }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={quietLink}
-            >
-              {label}
-            </a>
-          ))}
-          <a href={`mailto:${EMAIL}`} className={quietLink}>
-            email
-          </a>
-          <ThemeToggle />
-        </nav>
-      </div>
-      <div className="h-px bg-rule" />
-    </header>
+          {label}
+        </a>
+      ))}
+      <a href={`mailto:${EMAIL}`} className={quietLink}>
+        email
+      </a>
+    </>
   );
 }
 
-export function SiteFooter() {
+/** Pages without the links at the top show them here instead. */
+export function SiteFooter({ social = false }: { social?: boolean }) {
   return (
     <footer className="mt-28 pb-10 sm:mt-36">
       <div className="h-px bg-rule" />
@@ -55,6 +41,11 @@ export function SiteFooter() {
         <p className="text-muted">
           &copy; {new Date().getFullYear()} eddie zhuang
         </p>
+        {social && (
+          <nav aria-label="links" className="flex items-center gap-5">
+            <SocialLinks />
+          </nav>
+        )}
         <div className="flex items-center gap-3 text-muted">
           <a
             href={`${WEBRING_URL}#${MY_SITE}?nav=prev`}
