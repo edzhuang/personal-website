@@ -21,23 +21,27 @@ export default function Home() {
         <section aria-label="about" className="mt-60 sm:mt-80">
           <div className="h-px bg-rule" />
           <div className="mt-5 grid items-baseline gap-x-8 gap-y-5 md:grid-cols-2">
-            <p className="max-w-[500px] text-xl leading-8 text-pretty">
-              {intro.map((part) =>
-                typeof part === "string" ? (
-                  part
-                ) : (
-                  <a
-                    key={part.href}
-                    href={part.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline decoration-muted decoration-1 underline-offset-4 transition-colors hover:decoration-accent"
-                  >
-                    {part.label}
-                  </a>
-                ),
-              )}
-            </p>
+            <div className="flex max-w-[500px] flex-col gap-4 text-lg leading-[1.6] text-pretty">
+              {intro.map((paragraph, index) => (
+                <p key={index}>
+                  {paragraph.map((part) =>
+                    typeof part === "string" ? (
+                      part
+                    ) : (
+                      <a
+                        key={part.href}
+                        href={part.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline decoration-muted decoration-1 underline-offset-4 transition-colors hover:decoration-accent"
+                      >
+                        {part.label}
+                      </a>
+                    ),
+                  )}
+                </p>
+              ))}
+            </div>
             <ul className="flex gap-5">
               {links.map(({ href, label }) => (
                 <li key={label}>

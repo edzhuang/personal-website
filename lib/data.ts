@@ -2,14 +2,22 @@ import type { figures } from "@/components/figures";
 
 const SOTI = "https://soti.net";
 const BOND = "https://bondbl.com";
+const MCMASTER = "https://mcmaster.ca";
 
-/** Text, with links written as { label, href }. */
-export const intro: (string | { label: string; href: string })[] = [
-  "interested in reinforcement learning and language models. previously interned at ",
-  { label: "soti", href: SOTI },
-  " and ",
-  { label: "bond brand loyalty", href: BOND },
-  ".",
+/** Paragraphs of text, with links written as { label, href }. */
+export const intro: (string | { label: string; href: string })[][] = [
+  [
+    "hi, i'm eddie, a computer science student at ",
+    { label: "mcmaster university", href: MCMASTER },
+    ". i'm interested in reinforcement learning and language models, and recently built an environment that teaches a small model to write graders.",
+  ],
+  [
+    "i've worked on llm tooling at ",
+    { label: "bond brand loyalty", href: BOND },
+    ", device management software at ",
+    { label: "soti", href: SOTI },
+    ", and reinforcement learning research at mcmaster. feel free to reach out if you want to talk!",
+  ],
 ];
 
 export const links = [
@@ -39,7 +47,7 @@ export const experiences = [
   {
     title: "undergraduate research assistant",
     company: "mcmaster university",
-    companyHref: "https://mcmaster.ca",
+    companyHref: MCMASTER,
     date: "may – aug 2024",
     description:
       "conducted nserc-funded research on genetic algorithms for reinforcement learning, contributing to a c++ codebase",
