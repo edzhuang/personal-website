@@ -20,8 +20,8 @@ export default function Home() {
       <div className={container}>
         <section aria-label="about" className="mt-60 sm:mt-80">
           <div className="h-px bg-rule" />
-          <div className="mt-5 grid items-baseline gap-x-8 gap-y-5 md:grid-cols-2">
-            <p className="max-w-[500px] text-lg leading-[1.6] text-pretty">
+          <div className="grid gap-x-8 gap-y-8 md:grid-cols-2">
+            <p className="max-w-[500px] pt-4 text-xl leading-8 text-pretty md:pt-1.5">
               {intro.map((part) =>
                 typeof part === "string" ? (
                   part
@@ -31,15 +31,15 @@ export default function Home() {
                     href={part.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline decoration-muted decoration-1 underline-offset-4 transition-colors hover:decoration-accent"
+                    className="underline decoration-(--faint) decoration-dotted decoration-2 underline-offset-[5px] transition-colors hover:decoration-accent"
                   >
                     {part.label}
                   </a>
                 ),
               )}
             </p>
-            <ul className="flex gap-5">
-              {links.map(({ href, label }) => (
+            <ul className="divide-y divide-rule border-t border-rule md:border-t-0">
+              {links.map(({ label, handle, href }) => (
                 <li key={label}>
                   <a
                     href={href}
@@ -47,9 +47,12 @@ export default function Home() {
                       target: "_blank",
                       rel: "noopener noreferrer",
                     })}
-                    className="text-muted transition-colors hover:text-foreground"
+                    className="group flex justify-between gap-4 py-3 transition-colors hover:text-accent"
                   >
                     {label}
+                    <span className="text-muted transition-colors group-hover:text-accent">
+                      {handle}
+                    </span>
                   </a>
                 </li>
               ))}

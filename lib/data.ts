@@ -6,20 +6,32 @@ const MCMASTER = "https://mcmaster.ca";
 
 /** Text, with links written as { label, href }. */
 export const intro: (string | { label: string; href: string })[] = [
-  "hi, i'm eddie, a computer science student at ",
+  "i'm eddie, a computer science student at ",
   { label: "mcmaster university", href: MCMASTER },
-  ". i've built llm tooling at ",
-  { label: "bond brand loyalty", href: BOND },
-  ", worked on device management software at ",
+  ". i've worked on device management software at ",
   { label: "soti", href: SOTI },
-  ", and researched reinforcement learning at mcmaster. feel free to reach out if you want to talk!",
+  ", built llm tooling at ",
+  { label: "bond brand loyalty", href: BOND },
+  ", and researched reinforcement learning at mcmaster.",
 ];
 
 export const links = [
-  { href: "https://github.com/edzhuang", label: "github" },
-  { href: "https://www.linkedin.com/in/eddie-zhuang", label: "linkedin" },
-  { href: "https://x.com/edzhuan", label: "x" },
-  { href: "mailto:zhuang.eddie@gmail.com", label: "email" },
+  {
+    label: "github",
+    handle: "edzhuang",
+    href: "https://github.com/edzhuang",
+  },
+  {
+    label: "linkedin",
+    handle: "eddie-zhuang",
+    href: "https://www.linkedin.com/in/eddie-zhuang",
+  },
+  { label: "x", handle: "edzhuan", href: "https://x.com/edzhuan" },
+  {
+    label: "email",
+    handle: "zhuang.eddie@gmail.com",
+    href: "mailto:zhuang.eddie@gmail.com",
+  },
 ];
 
 export const experiences = [
