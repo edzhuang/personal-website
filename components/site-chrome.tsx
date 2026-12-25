@@ -9,31 +9,9 @@ const links = [
 ];
 
 export const container = "mx-auto w-full max-w-[1088px] px-5 sm:px-8";
-export const quietLink = "text-muted transition-colors hover:text-foreground";
+const quietLink = "text-muted transition-colors hover:text-foreground";
 
-export function SocialLinks() {
-  return (
-    <>
-      {links.map(({ href, label }) => (
-        <a
-          key={label}
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={quietLink}
-        >
-          {label}
-        </a>
-      ))}
-      <a href={`mailto:${EMAIL}`} className={quietLink}>
-        email
-      </a>
-    </>
-  );
-}
-
-/** Pages without the links at the top show them here instead. */
-export function SiteFooter({ social = false }: { social?: boolean }) {
+export function SiteFooter() {
   return (
     <footer className="mt-28 pb-10 sm:mt-36">
       <div className="h-px bg-rule" />
@@ -41,11 +19,22 @@ export function SiteFooter({ social = false }: { social?: boolean }) {
         <p className="text-muted">
           &copy; {new Date().getFullYear()} eddie zhuang
         </p>
-        {social && (
-          <nav aria-label="links" className="flex items-center gap-5">
-            <SocialLinks />
-          </nav>
-        )}
+        <nav aria-label="links" className="flex items-center gap-5">
+          {links.map(({ href, label }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={quietLink}
+            >
+              {label}
+            </a>
+          ))}
+          <a href={`mailto:${EMAIL}`} className={quietLink}>
+            email
+          </a>
+        </nav>
         <div className="flex items-center gap-3 text-muted">
           <a
             href={`${WEBRING_URL}#${MY_SITE}?nav=prev`}

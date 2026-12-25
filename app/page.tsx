@@ -1,26 +1,16 @@
 import Link from "next/link";
 import { figures } from "@/components/figures";
 import { Landscape } from "@/components/landscape";
-import { container, SiteFooter, SocialLinks } from "@/components/site-chrome";
+import { container, SiteFooter } from "@/components/site-chrome";
+import { SiteHeading } from "@/components/site-heading";
 import { experiences, projects } from "@/lib/data";
 
 export default function Home() {
   return (
     <main className="relative isolate text-sm leading-6">
-      <header className={`${container} pt-10 sm:pt-16`}>
-        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
-          <div>
-            <p className="text-muted">cs @ mcmaster</p>
-            <h1 className="text-[2rem] leading-10 font-medium tracking-[-0.02em]">
-              eddie zhuang
-            </h1>
-          </div>
-          <nav aria-label="links" className="flex items-center gap-5 pb-1.5">
-            <SocialLinks />
-          </nav>
-        </div>
-        <div className="mt-4 h-px bg-rule" />
-      </header>
+      <SiteHeading title="eddie zhuang">
+        <p>cs @ mcmaster</p>
+      </SiteHeading>
 
       <Landscape className="landscape-mask pointer-events-none absolute inset-x-0 top-36 -z-10 h-[290px] w-full opacity-0 transition-opacity duration-[2000ms] ease-out data-ready:opacity-60 sm:top-24 sm:h-[400px]" />
 

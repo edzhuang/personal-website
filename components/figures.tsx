@@ -71,31 +71,11 @@ function arc(
 }
 
 /** A ring of strands that winds back into itself, with one band picked out. */
-function Ring({
-  width,
-  height,
-  radius,
-  tube,
-  stretch,
-  tilt,
-  strands,
-  turns,
-  band,
-  gap,
-  size,
-}: {
-  width: number;
-  height: number;
-  radius: number;
-  tube: number;
-  stretch: number;
-  tilt: number;
-  strands: number;
-  turns: number;
-  band: number;
-  gap: number;
-  size: number;
-}) {
+function GraderWriting() {
+  const [width, height] = [240, 152];
+  const [radius, tube, stretch, tilt] = [62, 25, 1.45, 0.78];
+  const [strands, turns, band] = [17, 3, 2];
+  const [gap, size] = [4.8, 2.2];
   const [cosTilt, sinTilt] = [Math.cos(tilt), Math.sin(tilt)];
   /** The point at angle u around the ring and v around its tube. */
   const surface = (u: number, v: number) => {
@@ -154,50 +134,6 @@ function Ring({
         )),
       )}
     </Figure>
-  );
-}
-
-function GraderWriting() {
-  return (
-    <Ring
-      width={240}
-      height={152}
-      radius={62}
-      tube={25}
-      stretch={1.45}
-      tilt={0.78}
-      strands={17}
-      turns={3}
-      band={2}
-      gap={4.8}
-      size={2.2}
-    />
-  );
-}
-
-/** The same ring drawn wide, to open the article. */
-export function GraderWritingWide() {
-  return (
-    <>
-      <div className="sm:hidden">
-        <GraderWriting />
-      </div>
-      <div className="hidden sm:block">
-        <Ring
-          width={944}
-          height={300}
-          radius={142}
-          tube={56}
-          stretch={2.6}
-          tilt={0.86}
-          strands={27}
-          turns={5}
-          band={3}
-          gap={7.4}
-          size={3}
-        />
-      </div>
-    </>
   );
 }
 
