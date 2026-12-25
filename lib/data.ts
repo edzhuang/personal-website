@@ -71,7 +71,7 @@ export const projects: {
   },
   {
     name: "typeset",
-    href: "https://www.typeset.im",
+    href: "https://github.com/edzhuang/typeset",
     description:
       "an ai-powered collaborative latex editor",
     figure: "typeset",
