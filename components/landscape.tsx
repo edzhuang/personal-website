@@ -55,8 +55,7 @@ export function Landscape({ className }: { className?: string }) {
     let clock = 0;
 
     const draw = () => {
-      const yaw = 0.1 + 0.08 * Math.sin(clock / 14);
-      const project = createCamera(width, heightPx, yaw);
+      const project = createCamera(width, heightPx);
       // On load the surface swells up from flat while CSS fades it in.
       const t = motion.matches ? 1 : Math.min(1, clock / RISE_SECONDS);
       const rise = t * t * (3 - 2 * t);
