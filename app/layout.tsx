@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Host_Grotesk } from "next/font/google";
-import { ThemeProvider } from "@/components/theme-provider";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
@@ -36,14 +35,11 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${hostGrotesk.variable} antialiased`}
-      suppressHydrationWarning
     >
       <body>
-        <ThemeProvider>
-          {children}
-          <Analytics />
-          <SpeedInsights />
-        </ThemeProvider>
+        {children}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

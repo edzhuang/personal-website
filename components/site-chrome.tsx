@@ -59,7 +59,7 @@ export function SiteFooter({ social = false }: { social?: boolean }) {
             <img
               src={`${WEBRING_URL}assets/Uni_mcmaster_logo.svg.png`}
               alt="mcmaster cs & se webring"
-              className="block h-5 w-auto grayscale dark:invert"
+              className="block h-5 w-auto grayscale invert"
             />
           </a>
           <a

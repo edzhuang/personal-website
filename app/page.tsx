@@ -2,7 +2,6 @@ import Link from "next/link";
 import { figures } from "@/components/figures";
 import { Landscape } from "@/components/landscape";
 import { container, SiteFooter, SocialLinks } from "@/components/site-chrome";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { experiences, projects } from "@/lib/data";
 
 export default function Home() {
@@ -18,7 +17,6 @@ export default function Home() {
           </div>
           <nav aria-label="links" className="flex items-center gap-5 pb-1.5">
             <SocialLinks />
-            <ThemeToggle />
           </nav>
         </div>
         <div className="mt-4 h-px bg-rule" />

@@ -3,7 +3,6 @@ import Link from "next/link";
 import { BeforeAfter } from "@/components/before-after";
 import { GraderWritingWide } from "@/components/figures";
 import { container, quietLink, SiteFooter } from "@/components/site-chrome";
-import { ThemeToggle } from "@/components/theme-toggle";
 
 const title = "Teaching a small model to write graders";
 const description =
@@ -27,12 +26,11 @@ export default function GraderWriting() {
   return (
     <>
       <div
-        className={`${container} flex items-center justify-between pt-6 text-sm leading-6 sm:pt-8`}
+        className={`${container} pt-6 text-sm leading-6 sm:pt-8`}
       >
         <Link href="/" className={quietLink}>
           &larr; eddie zhuang
         </Link>
-        <ThemeToggle />
       </div>
 
       <main className={container}>

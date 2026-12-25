@@ -1,22 +1,7 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
-/* One blue accent, lighter on black so thin dotted lines stay legible. */
+/* One blue accent, light enough for thin dotted lines to stay legible. */
 :root {
-  color-scheme: light;
-  --background: #ffffff;
-  --surface: #f6f6f6;
-  --surface-hover: #f0f0f0;
-  --foreground: #0a0a0a;
-  --muted: #666666;
-  --rule: #e4e4e4;
-  --dot: #1a1a1a;
-  --faint: #c4c4c4;
-  --accent: #0b4fe0;
-}
-
-.dark {
   color-scheme: dark;
   --background: #000000;
   --surface: #0f0f0f;

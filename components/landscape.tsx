@@ -171,18 +171,12 @@ export function Landscape({ className }: { className?: string }) {
       update();
     });
     visibility.observe(canvas);
-    const theme = new MutationObserver(() => {
-      readColor();
-      draw();
-    });
-    theme.observe(document.documentElement, { attributeFilter: ["class"] });
     motion.addEventListener("change", update);
 
     return () => {
       cancelAnimationFrame(frame);
       resizeObserver.disconnect();
       visibility.disconnect();
-      theme.disconnect();
       motion.removeEventListener("change", update);
     };
   }, []);
