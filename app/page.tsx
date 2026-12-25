@@ -2,7 +2,7 @@ import Link from "next/link";
 import { figures } from "@/components/figures";
 import { Landscape } from "@/components/landscape";
 import { container, SiteFooter } from "@/components/site-chrome";
-import { experiences, projects } from "@/lib/data";
+import { experiences, intro, links, projects } from "@/lib/data";
 
 export default function Home() {
   return (
@@ -15,10 +15,33 @@ export default function Home() {
         <div className="mt-4 h-px bg-rule" />
       </header>
 
-      <Landscape className="landscape-mask pointer-events-none absolute inset-x-0 top-36 -z-10 h-[290px] w-full opacity-60 sm:top-24 sm:h-[400px]" />
+      <Landscape className="landscape-mask pointer-events-none absolute inset-x-0 top-20 -z-10 h-[290px] w-full opacity-60 sm:top-24 sm:h-[400px]" />
 
       <div className={container}>
-        <section className="mt-52 sm:mt-64">
+        <section aria-label="about" className="mt-60 sm:mt-80">
+          <div className="h-px bg-rule" />
+          <p className="mt-5 max-w-[500px] text-xl leading-8 text-pretty">
+            {intro}
+          </p>
+          <ul className="mt-5 flex gap-5">
+            {links.map(({ href, label }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  {...(href.startsWith("http") && {
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                  })}
+                  className="text-muted transition-colors hover:text-foreground"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="mt-20 sm:mt-28">
           <h2 className="text-[2rem] leading-10 font-medium tracking-[-0.02em]">
             experience
           </h2>

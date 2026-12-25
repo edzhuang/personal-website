@@ -1,5 +1,15 @@
 import type { figures } from "@/components/figures";
 
+export const intro =
+  "interested in reinforcement learning and language models. previously interned at soti and bond brand loyalty.";
+
+export const links = [
+  { href: "https://github.com/edzhuang", label: "github" },
+  { href: "https://www.linkedin.com/in/eddie-zhuang", label: "linkedin" },
+  { href: "https://x.com/edzhuan", label: "x" },
+  { href: "mailto:zhuang.eddie@gmail.com", label: "email" },
+];
+
 export const experiences = [
   {
     title: "software developer intern",

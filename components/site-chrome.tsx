@@ -1,15 +1,7 @@
 const WEBRING_URL = "https://mac-csse-webring.vercel.app/";
 const MY_SITE = "eddiezhuang.com";
-const EMAIL = "zhuang.eddie@gmail.com";
-
-const links = [
-  { href: "https://github.com/edzhuang", label: "github" },
-  { href: "https://www.linkedin.com/in/eddie-zhuang", label: "linkedin" },
-  { href: "https://x.com/edzhuan", label: "x" },
-];
 
 export const container = "mx-auto w-full max-w-[1088px] px-5 sm:px-8";
-const quietLink = "text-muted transition-colors hover:text-foreground";
 
 export function SiteFooter() {
   return (
@@ -19,22 +11,6 @@ export function SiteFooter() {
         <p className="text-muted">
           &copy; {new Date().getFullYear()} eddie zhuang
         </p>
-        <nav aria-label="links" className="flex items-center gap-5">
-          {links.map(({ href, label }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={quietLink}
-            >
-              {label}
-            </a>
-          ))}
-          <a href={`mailto:${EMAIL}`} className={quietLink}>
-            email
-          </a>
-        </nav>
         <div className="flex items-center gap-3 text-muted">
           <a
             href={`${WEBRING_URL}#${MY_SITE}?nav=prev`}
