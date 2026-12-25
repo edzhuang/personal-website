@@ -37,7 +37,7 @@ export default function Home() {
               ),
             )}
           </p>
-          <ul className="mt-7 flex gap-6">
+          <ul className="mt-7 flex gap-2">
             {links.map(({ label, href }) => (
               <li key={label}>
                 <a
@@ -46,7 +46,7 @@ export default function Home() {
                     target: "_blank",
                     rel: "noopener noreferrer",
                   })}
-                  className="transition-colors hover:text-accent"
+                  className="block bg-control px-3 py-2.5 font-medium transition-colors hover:bg-control-hover sm:py-1.5"
                 >
                   {label}
                 </a>
