@@ -24,9 +24,7 @@ const column = "mx-auto max-w-[680px]";
 export default function GraderWriting() {
   return (
     <>
-      <div className="text-sm leading-6">
-        <SiteHeader />
-      </div>
+      <SiteHeader />
 
       <main className={container}>
         <figure className="mt-8 text-sm leading-6 sm:mt-10">

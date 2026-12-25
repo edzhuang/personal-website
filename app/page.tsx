@@ -2,14 +2,21 @@ import Link from "next/link";
 import { figures } from "@/components/figures";
 import { Landscape } from "@/components/landscape";
 import { container, SiteFooter, SiteHeader } from "@/components/site-chrome";
-import { experiences, projects } from "@/lib/data";
+import { experiences, intro, projects } from "@/lib/data";
 
 export default function Home() {
   return (
     <main className="relative isolate text-sm leading-6">
-      <SiteHeader home />
+      <SiteHeader />
 
-      <Landscape className="landscape-mask pointer-events-none absolute inset-x-0 top-36 -z-10 h-[290px] w-full opacity-0 transition-opacity duration-[2000ms] ease-out data-ready:opacity-60 sm:top-24 sm:h-[400px]" />
+      <div className="relative">
+        <div className={`${container} pt-14 sm:pt-20`}>
+          <h1 className="max-w-[56rem] text-[2rem] leading-[1.15] font-medium tracking-[-0.025em] text-balance sm:text-[3rem]">
+            {intro}
+          </h1>
+        </div>
+        <Landscape className="landscape-mask pointer-events-none absolute inset-x-0 top-full -z-10 -mt-6 h-[290px] w-full opacity-0 transition-opacity duration-[2000ms] ease-out data-ready:opacity-60 sm:-mt-10 sm:h-[400px]" />
+      </div>
 
       <div className={container}>
         <section className="mt-52 sm:mt-64">

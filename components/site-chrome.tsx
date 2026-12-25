@@ -13,24 +13,18 @@ const links = [
 
 export const container = "mx-auto w-full max-w-[1088px] px-5 sm:px-8";
 const quietLink = "text-muted transition-colors hover:text-foreground";
-const name = "text-[2rem] leading-10 font-medium tracking-[-0.02em]";
 
-/** The name is the page heading at home, and the way back from other pages. */
-export function SiteHeader({ home = false }: { home?: boolean }) {
+export function SiteHeader() {
   return (
-    <header className={`${container} pt-10 sm:pt-16`}>
-      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
-        <div>
-          <p className="text-muted">cs @ mcmaster</p>
-          {home ? (
-            <h1 className={name}>eddie zhuang</h1>
-          ) : (
-            <p className={name}>
-              <Link href="/">eddie zhuang</Link>
-            </p>
-          )}
-        </div>
-        <nav aria-label="links" className="flex items-center gap-5 pb-1.5">
+    <header className={`${container} text-sm leading-6`}>
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-5">
+        <Link href="/" className="font-medium">
+          eddie zhuang
+        </Link>
+        <nav
+          aria-label="links"
+          className="flex items-center gap-3.5 sm:gap-5"
+        >
           {links.map(({ href, label }) => (
             <a
               key={label}
@@ -48,7 +42,7 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
           <ThemeToggle />
         </nav>
       </div>
-      <div className="mt-4 h-px bg-rule" />
+      <div className="h-px bg-rule" />
     </header>
   );
 }
