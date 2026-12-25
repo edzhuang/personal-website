@@ -12,7 +12,7 @@ export default function Home() {
         <p>cs @ mcmaster</p>
       </SiteHeading>
 
-      <Landscape className="landscape-mask pointer-events-none absolute inset-x-0 top-36 -z-10 h-[290px] w-full opacity-0 transition-opacity duration-[2000ms] ease-out data-ready:opacity-60 sm:top-24 sm:h-[400px]" />
+      <Landscape className="landscape-mask pointer-events-none absolute inset-x-0 top-36 -z-10 h-[290px] w-full opacity-0 transition-opacity duration-[2000ms] ease-out data-ready:opacity-100 sm:top-24 sm:h-[400px]" />
 
       <div className={container}>
         <section className="mt-52 sm:mt-64">
