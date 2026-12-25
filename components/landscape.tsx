@@ -2,31 +2,32 @@
 
 import { useEffect, useRef } from "react";
 import {
-  EXTENT_X,
   EXTENT_Y,
   createCamera,
+  extentToFill,
   height,
   luminance,
   swell,
 } from "@/lib/landscape";
 
-const COLUMNS = 340;
+const SPACING = 0.059;
 const ROWS = 72;
 const LEVELS = 14;
 
 // Resting heights are computed once and dots are grouped by brightness, which
 // keeps each frame down to a handful of fill styles.
-function buildLevels() {
+function buildLevels(extentX: number) {
+  const columns = 2 * Math.ceil(extentX / SPACING);
   const levels: { x: number; y: number; h: number }[][] = Array.from(
     { length: LEVELS },
     () => [],
   );
   for (let row = 0; row < ROWS; row++) {
     const y = -EXTENT_Y + (2 * EXTENT_Y * row) / (ROWS - 1);
-    for (let col = 0; col < COLUMNS; col++) {
-      const x = -EXTENT_X + (2 * EXTENT_X * col) / (COLUMNS - 1);
+    for (let col = 0; col < columns; col++) {
+      const x = (col - (columns - 1) / 2) * SPACING;
       const h = height(x, y);
-      const level = Math.round(luminance(x, y, h) * LEVELS) - 1;
+      const level = Math.round(luminance(x, y, h, extentX) * LEVELS) - 1;
       if (level >= 0) levels[Math.min(level, LEVELS - 1)].push({ x, y, h });
     }
   }
@@ -42,7 +43,7 @@ export function Landscape({ className }: { className?: string }) {
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
 
-    const levels = buildLevels();
+    let levels: ReturnType<typeof buildLevels> = [];
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     let width = 0;
@@ -97,6 +98,7 @@ export function Landscape({ className }: { className?: string }) {
       const ratio = Math.min(2, window.devicePixelRatio || 1);
       width = rect.width;
       heightPx = rect.height;
+      levels = buildLevels(extentToFill(width, heightPx));
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(heightPx * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
