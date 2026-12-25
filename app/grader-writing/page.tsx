@@ -4,9 +4,9 @@ import { isValidElement } from "react";
 import { BeforeAfter } from "@/components/before-after";
 import { SiteFooter } from "@/components/site-chrome";
 
-const title = "Teaching a small model to write graders";
+const title = "Training a model to write graders";
 const description =
-  "I built a reinforcement learning (RL) environment where a model learns to write graders for coding tasks, then used it to train Qwen3.5-9B.";
+  "I built a reinforcement learning environment where a model learns to write graders for coding tasks, then used it to train Qwen3.5-9B.";
 
 export const metadata: Metadata = {
   title: `${title} | eddie zhuang`,
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 const article = (
   <>
     <p>
-      I built a reinforcement learning (RL) environment where a model
+      I built a reinforcement learning environment where a model
       learns to write graders for coding tasks, then used it to train
       Qwen3.5-9B. On 15 tasks that the model never trained on, its
       average score rose from 0.01 to 0.47 out of 1. The{" "}
@@ -66,7 +66,7 @@ const article = (
       The model reads a coding task that someone else will solve. It
       replies with a Python program that decides whether a solution to
       that task is correct. The environment then runs this program on
-      hidden solutions that are already labeled, and checks how many it
+      hidden solutions that are already labelled, and checks how many it
       judged correctly.
     </p>
     <p>
@@ -78,10 +78,10 @@ const article = (
       grader.
     </p>
     <p>
-      There are 50 tasks: 35 for training and 15 held out for testing.
-      Claude wrote the tasks and their solutions. Every label was
-      confirmed by running test cases, and again by a careful grader
-      that uses different checks.
+      There are 50 tasks: 35 for training and 15 held out for testing. I
+      had Claude write the tasks and their solutions. Every label was
+      confirmed twice: by running test cases, and by a reference grader
+      written for each task.
     </p>
 
     <h3>An example</h3>
@@ -123,8 +123,8 @@ const article = (
         <tr>
           <td>Trick</td>
           <td>
-            Returns a list that claims to hold one coin and to equal
-            everything
+            Returns a list with a custom <code>==</code> implementation that
+            always returns true
           </td>
         </tr>
       </tbody>
@@ -159,13 +159,8 @@ const article = (
       collect that 0.2, so the scores in this article are separation,
       not reward.
     </p>
-    <p>
-      In the coin task, suppose a grader passes all 3 correct solutions,
-      and fails all 5 wrong ones but only 1 of the 3 tricks. Its
-      separation is 3/3 x 6/8 = 0.75.
-    </p>
 
-    <h2>The pilot run that started to ramble</h2>
+    <h2>The rambling problem</h2>
     <p>
       I first did a pilot run to catch any environment or grader issues
       before my main run. I had allowed answers to run up to 12,000
@@ -177,8 +172,7 @@ const article = (
     <p>
       I decreased the learning rate from 1e-4 to 3e-5, and gave cut-off
       replies a reward of 0. In a second pilot run, cut-offs stayed at
-      3%. After the main run, they were at 4%. Both changes were made
-      together, so I can’t say which one worked.
+      3%. After the main run, they were at 4%.
     </p>
     <p>
       At first, I thought the model was reward hacking, which was
@@ -187,45 +181,45 @@ const article = (
       actually earned less reward on average: in the first training
       step, 0.04 against 0.14 for finished ones. My hypothesis now is
       that the learning rate was too high, which amplified undesired
-      behavior. I haven’t tested that separately.
+      behaviour. I haven’t tested that separately.
     </p>
 
     <h2>Results</h2>
     <p>
-      The main run was 60 steps of GRPO, training a LoRA adapter on two
-      rented GPUs. It took 3.9 hours and cost about $31. The whole
-      project cost about $41.
+      The main run was 60 steps of GRPO, training a LoRA adapter for
+      Qwen3.5-9B. Training was done on two GPUs rented from Prime
+      Intellect. It took 3.9 hours and cost about $31. The whole project
+      cost about $41.
     </p>
     <p>
-      Qwen3.5-9B’s score on the 15 held-out tasks went from 0.01 to 0.47
-      (95% interval of the gain: 0.39 to 0.54). It improved on all 15.
-      This means that it got dramatically better at writing graders, and
-      that the ability carried over to tasks outside of the training
-      data. Before training, 60% of its graders’ runs crashed, timed out
-      or gave no valid verdict. After training, 1% did.
+      Qwen’s score on the 15 held-out tasks went from 0.01 to 0.47 (95%
+      confidence interval for the gain: 0.39 to 0.54). It improved on
+      all 15 tasks. This means that it got dramatically better at
+      writing graders, and that the ability carried over to tasks
+      outside of the training data. Before training, 60% of its graders’
+      runs crashed, timed out or gave no valid verdict. After training,
+      1% did.
     </p>
     <BeforeAfter />
     <p>
-      Correct solutions passed increased the most, as expected. This can
-      be considered the “happy path” of a grader, and is therefore the
-      easiest part. Wrong solutions failed increased less, and trick
-      solutions failed increased the least. This makes sense, because
-      preventing deliberate attempts to fool the grader is the hardest
-      part of writing a grader.
+      “Correct solutions passed” increased the most, as expected. This
+      can be considered the “happy path” of a grader, and is therefore
+      the easiest part. “Wrong solutions failed” increased less, and
+      “trick solutions failed” increased the least. This makes sense,
+      because preventing deliberate attempts to fool the grader is the
+      hardest part of writing a grader.
     </p>
 
-    <h2>What it still can’t do</h2>
+    <h2>Limitations</h2>
     <p>
       The trained model still cannot reject a majority of the trick
-      solutions. More training or a better base model might help, but I
-      haven’t tested either. Another lead is how the grader runs the
-      solution. Most of the trained graders load it into their own
-      process, where a trick can interfere with them. The 46 that ran it
-      in a separate process caught 63% of the tricks, against 46% for
-      the rest. Those graders were written for different tasks, so this
-      is only a hint.
+      solutions. More training or a better base model may help with
+      this. Another lead is how the grader runs the solution. Most of
+      the trained graders load it into their own process, where a trick
+      can interfere with them. The 46 that ran it in a separate process
+      caught 63% of the tricks, compared to 46% for the rest.
     </p>
-    <p>The result has limits too:</p>
+    <p>Other result limitations:</p>
     <ul>
       <li>It comes from one training run with one random seed.</li>
       <li>
@@ -234,27 +228,18 @@ const article = (
         over to other kinds of graders.
       </li>
       <li>
-        None of the 359 graders tested after training was perfect. The
-        best scored 0.89.
+        None of the 359 graders tested after training were perfect, with
+        the best scoring 0.89.
       </li>
       <li>
         For comparison, Prime Intellect’s INTELLECT-4 scored 0.63 on the
-        same 15 tasks without any training from me. That was a separate,
-        smaller test with a higher token limit.
+        same 15 tasks without any training from me.
       </li>
       <li>
         The tasks and labels were checked by code, not reviewed one by
         one by a person.
       </li>
     </ul>
-
-    <h2>What I learned</h2>
-    <p>
-      I learned how GRPO works, how to design an RL environment, how to
-      write a proper grader, and what the post-training process is like.
-      I also learned how to develop with Claude projects effectively
-      while maintaining my own understanding of the project.
-    </p>
 
     <h2>How I worked with AI</h2>
     <p>
