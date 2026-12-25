@@ -1,8 +1,6 @@
 // One dotted drawing per project. Each is a single static SVG path per tone:
 // zero-length segments with round caps render as dots.
 
-import { graderScores } from "@/lib/grader-scores";
-
 type Dot = [number, number];
 
 const toPath = (dots: Dot[]) =>
@@ -72,79 +70,134 @@ function arc(
   });
 }
 
-/**
- * Every grader the model wrote for the held-out tasks: before training on the
- * left, after on the right. A larger dot is a higher score.
- */
-function GraderDots({
-  pitch,
-  at,
+/** A ring of strands that winds back into itself, with one band picked out. */
+function Ring({
+  width,
+  height,
+  radius,
+  tube,
+  stretch,
+  tilt,
+  strands,
+  turns,
+  band,
+  gap,
+  size,
 }: {
-  pitch: number;
-  at: (half: number, task: number, rank: number) => Dot;
+  width: number;
+  height: number;
+  radius: number;
+  tube: number;
+  stretch: number;
+  tilt: number;
+  strands: number;
+  turns: number;
+  band: number;
+  gap: number;
+  size: number;
 }) {
-  const zeros: Dot[] = [];
-  const bySize = new Map<number, Dot[]>();
-  graderScores.forEach(({ before, after }, task) => {
-    [before, after].forEach((scores, half) => {
-      scores.forEach((score, rank) => {
-        const dot = at(half, task, rank);
-        if (score === 0) {
-          zeros.push(dot);
-          return;
-        }
-        // Area, not width, follows the score.
-        const size = +(pitch * (0.17 + 0.75 * Math.sqrt(score / 100))).toFixed(1);
-        bySize.set(size, [...(bySize.get(size) ?? []), dot]);
-      });
-    });
-  });
+  const [cosTilt, sinTilt] = [Math.cos(tilt), Math.sin(tilt)];
+  /** The point at angle u around the ring and v around its tube. */
+  const surface = (u: number, v: number) => {
+    // Outward direction in the plane of the stretched ring.
+    const length = Math.hypot(Math.cos(u) / stretch, Math.sin(u));
+    const outX = Math.cos(u) / stretch / length;
+    const outY = Math.sin(u) / length;
+    const flatY = radius * Math.sin(u) + tube * Math.cos(v) * outY;
+    const flatZ = tube * Math.sin(v);
+    return {
+      x: stretch * radius * Math.cos(u) + tube * Math.cos(v) * outX,
+      y: flatY * cosTilt - flatZ * sinTilt,
+      z: flatY * sinTilt + flatZ * cosTilt,
+      facing: Math.cos(v) * outY * sinTilt + Math.sin(v) * cosTilt,
+    };
+  };
+
+  // The nearest depth in each 3px cell, to hide what the ring itself covers.
+  const nearest = new Map<string, number>();
+  const cell = (x: number, y: number) =>
+    `${Math.round(x / 3)},${Math.round(y / 3)}`;
+  for (let u = 0; u < 2 * Math.PI; u += 0.005) {
+    for (let v = 0; v < 2 * Math.PI; v += 0.03) {
+      const { x, y, z } = surface(u, v);
+      const key = cell(x, y);
+      nearest.set(key, Math.max(z, nearest.get(key) ?? -Infinity));
+    }
+  }
+
+  const tones = { dot: new Map<number, Dot[]>(), accent: new Map<number, Dot[]>() };
+  for (let strand = 0; strand < strands; strand++) {
+    let last = { x: Infinity, y: 0, z: 0 };
+    for (let u = 0; u < 2 * Math.PI; u += 0.001) {
+      const v = turns * u + (strand / strands) * 2 * Math.PI;
+      const { x, y, z, facing } = surface(u, v);
+      if (Math.hypot(x - last.x, y - last.y, z - last.z) < gap) continue;
+      last = { x, y, z };
+
+      const covered = (nearest.get(cell(x, y)) ?? z) > z + tube / 4;
+      if (facing < 0.02 || covered) continue;
+      // Dots shrink as the surface turns away.
+      const accent = strand < band;
+      const dotSize = size * (accent ? 1.35 : 0.55 + 0.6 * facing);
+      const rounded = Math.round(dotSize * 5) / 5;
+      const bySize = tones[accent ? "accent" : "dot"];
+      if (!bySize.has(rounded)) bySize.set(rounded, []);
+      bySize.get(rounded)!.push([width / 2 + x, height / 2 + y]);
+    }
+  }
+
+  return (
+    <Figure width={width} height={height}>
+      {(["dot", "accent"] as const).flatMap((tone) =>
+        [...tones[tone]].map(([dotSize, dots]) => (
+          <Dots key={tone + dotSize} dots={dots} tone={tone} size={dotSize} />
+        )),
+      )}
+    </Figure>
+  );
+}
+
+function GraderWriting() {
+  return (
+    <Ring
+      width={240}
+      height={152}
+      radius={62}
+      tube={25}
+      stretch={1.45}
+      tilt={0.78}
+      strands={17}
+      turns={3}
+      band={2}
+      gap={4.8}
+      size={2.2}
+    />
+  );
+}
+
+/** The same ring drawn wide, to open the article. */
+export function GraderWritingWide() {
   return (
     <>
-      <Dots dots={zeros} tone="dot" size={pitch * 0.17} />
-      {[...bySize].map(([size, dots]) => (
-        <Dots key={size} dots={dots} tone="accent" size={size} />
-      ))}
+      <div className="sm:hidden">
+        <GraderWriting />
+      </div>
+      <div className="hidden sm:block">
+        <Ring
+          width={944}
+          height={300}
+          radius={142}
+          tube={56}
+          stretch={2.6}
+          tilt={0.86}
+          strands={27}
+          turns={5}
+          band={3}
+          gap={7.4}
+          size={3}
+        />
+      </div>
     </>
-  );
-}
-
-const TRIES = 24;
-
-/** For the article: wide, with a row per task. */
-export function GraderWritingWide() {
-  const pitch = 12;
-  const gap = 24;
-  return (
-    <Figure
-      width={2 * TRIES * pitch + gap}
-      height={graderScores.length * pitch}
-    >
-      <GraderDots
-        pitch={pitch}
-        at={(half, task, rank) => [
-          pitch / 2 + half * (TRIES * pitch + gap) + rank * pitch,
-          pitch / 2 + task * pitch,
-        ]}
-      />
-    </Figure>
-  );
-}
-
-/** For the project card: a column per task, best graders at the bottom. */
-function GraderWriting() {
-  const pitch = 152 / TRIES;
-  const right = 240 - graderScores.length * pitch;
-  return (
-    <Figure width={240} height={152}>
-      <GraderDots
-        pitch={pitch}
-        at={(half, task, rank) => [
-          pitch / 2 + half * right + task * pitch,
-          pitch / 2 + rank * pitch,
-        ]}
-      />
-    </Figure>
   );
 }
 

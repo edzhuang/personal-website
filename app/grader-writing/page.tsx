@@ -36,15 +36,9 @@ export default function GraderWriting() {
       </div>
 
       <main className={container}>
-        <figure className="mt-6 text-sm leading-6 sm:mt-8">
-          <div className="bg-surface p-5 sm:p-10">
-            <GraderWritingWide />
-          </div>
-          <figcaption className="mt-3 text-muted">
-            Each dot is a grader the model wrote, sized by its score. Left:
-            before training. Right: after.
-          </figcaption>
-        </figure>
+        <div className="mt-6 bg-surface p-5 sm:mt-8 sm:p-10">
+          <GraderWritingWide />
+        </div>
 
         <article className="mt-14 sm:mt-20">
           <header className={column}>
