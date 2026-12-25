@@ -31,7 +31,7 @@ export default function Home() {
                     href={part.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline decoration-(--faint) decoration-dotted decoration-2 underline-offset-[5px] transition-colors hover:decoration-accent"
+                    className="underline decoration-(--faint) decoration-1 underline-offset-[5px] transition-colors hover:decoration-accent"
                   >
                     {part.label}
                   </a>
