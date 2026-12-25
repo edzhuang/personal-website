@@ -50,9 +50,8 @@ export default function Home() {
           </h2>
           <div className="mt-4 h-px bg-rule" />
           <div className="grid gap-px md:grid-cols-2">
-            {projects.map((project, index) => {
+            {projects.map((project) => {
               const Drawing = figures[project.figure];
-              const featured = index < 2;
               const external = !project.href.startsWith("/");
               return (
                 <Link
@@ -62,25 +61,15 @@ export default function Home() {
                     target: "_blank",
                     rel: "noopener noreferrer",
                   })}
-                  className={`flex flex-col justify-between gap-x-8 gap-y-10 bg-surface p-6 transition-colors hover:bg-surface-hover focus-visible:-outline-offset-2 ${
-                    featured
-                      ? "md:col-span-2 lg:flex-row"
-                      : "sm:flex-row md:flex-col lg:flex-row"
-                  }`}
+                  className="flex flex-col justify-between gap-x-8 gap-y-10 bg-surface p-6 transition-colors hover:bg-surface-hover focus-visible:-outline-offset-2 sm:flex-row md:flex-col lg:flex-row"
                 >
-                  <div className={featured ? "lg:w-72 lg:shrink-0" : "sm:flex-1"}>
+                  <div className="sm:flex-1">
                     <h3 className="text-xl leading-8">{project.name}</h3>
                     <p className="mt-2 max-w-[44ch] text-pretty text-muted">
                       {project.description}
                     </p>
                   </div>
-                  <div
-                    className={
-                      featured
-                        ? "w-full lg:max-w-[600px] lg:self-center"
-                        : "w-52 shrink-0 self-end"
-                    }
-                  >
+                  <div className="w-52 shrink-0 self-end">
                     <Drawing />
                   </div>
                 </Link>

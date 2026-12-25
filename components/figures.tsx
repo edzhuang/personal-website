@@ -73,61 +73,86 @@ function arc(
 }
 
 /**
- * Every grader the model wrote for the held-out tasks, one row per task: before
- * training on the left, after on the right. A larger dot is a higher score.
+ * Every grader the model wrote for the held-out tasks: before training on the
+ * left, after on the right. A larger dot is a higher score.
  */
-function GraderWriting() {
-  const pitch = 12;
-  const gap = 24;
-  const tries = 24;
+function GraderDots({
+  pitch,
+  at,
+}: {
+  pitch: number;
+  at: (half: number, task: number, rank: number) => Dot;
+}) {
   const zeros: Dot[] = [];
   const bySize = new Map<number, Dot[]>();
-  graderScores.forEach(({ before, after }, row) => {
+  graderScores.forEach(({ before, after }, task) => {
     [before, after].forEach((scores, half) => {
-      scores.forEach((score, i) => {
-        const dot: Dot = [
-          pitch / 2 + half * (tries * pitch + gap) + i * pitch,
-          pitch / 2 + row * pitch,
-        ];
+      scores.forEach((score, rank) => {
+        const dot = at(half, task, rank);
         if (score === 0) {
           zeros.push(dot);
           return;
         }
         // Area, not width, follows the score.
-        const size = Math.round((2 + 9 * Math.sqrt(score / 100)) * 2) / 2;
+        const size = +(pitch * (0.17 + 0.75 * Math.sqrt(score / 100))).toFixed(1);
         bySize.set(size, [...(bySize.get(size) ?? []), dot]);
       });
     });
   });
   return (
-    <Figure
-      width={2 * tries * pitch + gap}
-      height={graderScores.length * pitch}
-    >
-      <Dots dots={zeros} tone="dot" size={2} />
+    <>
+      <Dots dots={zeros} tone="dot" size={pitch * 0.17} />
       {[...bySize].map(([size, dots]) => (
         <Dots key={size} dots={dots} tone="accent" size={size} />
       ))}
-    </Figure>
-  );
-}
-
-/** Every question in the exam, with the 208 it still got wrong picked out. */
-function Aura() {
-  return (
-    <>
-      <div className="sm:hidden">
-        <AuraGrid columns={50} />
-      </div>
-      <div className="hidden sm:block">
-        <AuraGrid columns={100} />
-      </div>
     </>
   );
 }
 
-function AuraGrid({ columns }: { columns: number }) {
-  const total = 2500;
+const TRIES = 24;
+
+/** For the article: wide, with a row per task. */
+export function GraderWritingWide() {
+  const pitch = 12;
+  const gap = 24;
+  return (
+    <Figure
+      width={2 * TRIES * pitch + gap}
+      height={graderScores.length * pitch}
+    >
+      <GraderDots
+        pitch={pitch}
+        at={(half, task, rank) => [
+          pitch / 2 + half * (TRIES * pitch + gap) + rank * pitch,
+          pitch / 2 + task * pitch,
+        ]}
+      />
+    </Figure>
+  );
+}
+
+/** For the project card: a column per task, best graders at the bottom. */
+function GraderWriting() {
+  const pitch = 152 / TRIES;
+  const right = 240 - graderScores.length * pitch;
+  return (
+    <Figure width={240} height={152}>
+      <GraderDots
+        pitch={pitch}
+        at={(half, task, rank) => [
+          pitch / 2 + half * right + task * pitch,
+          pitch / 2 + rank * pitch,
+        ]}
+      />
+    </Figure>
+  );
+}
+
+/** Exam questions, with the share it still got wrong (208 of 2,500) picked out. */
+function Aura() {
+  const columns = 30;
+  const total = columns * 19;
+  const wrong = Math.round((total * 208) / 2500);
   const order = Array.from({ length: total }, (_, i) => i);
   let seed = 7;
   for (let i = total - 1; i > 0; i--) {
@@ -136,13 +161,13 @@ function AuraGrid({ columns }: { columns: number }) {
     [order[i], order[j]] = [order[j], order[i]];
   }
   const at = (i: number): Dot => [
-    3 + (i % columns) * 6,
-    3 + Math.floor(i / columns) * 6,
+    4 + (i % columns) * 8,
+    4 + Math.floor(i / columns) * 8,
   ];
   return (
-    <Figure width={columns * 6} height={(total / columns) * 6}>
-      <Dots dots={order.slice(208).map(at)} tone="dot" size={1.8} />
-      <Dots dots={order.slice(0, 208).map(at)} tone="accent" size={2.8} />
+    <Figure width={240} height={152}>
+      <Dots dots={order.slice(wrong).map(at)} tone="dot" size={2} />
+      <Dots dots={order.slice(0, wrong).map(at)} tone="accent" size={3.6} />
     </Figure>
   );
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { BeforeAfter } from "@/components/before-after";
-import { figures } from "@/components/figures";
+import { GraderWritingWide } from "@/components/figures";
 import { container, SiteFooter, SiteHeader } from "@/components/site-chrome";
 
 const title = "Teaching a small model to write graders";
@@ -22,7 +22,6 @@ export const metadata: Metadata = {
 const column = "mx-auto max-w-[680px]";
 
 export default function GraderWriting() {
-  const Drawing = figures["grader-writing"];
   return (
     <>
       <div className="text-sm leading-6">
@@ -32,7 +31,7 @@ export default function GraderWriting() {
       <main className={container}>
         <figure className="mt-8 text-sm leading-6 sm:mt-10">
           <div className="bg-surface p-5 sm:p-10">
-            <Drawing />
+            <GraderWritingWide />
           </div>
           <figcaption className="mt-3 text-muted">
             Each dot is a grader the model wrote, sized by its score. Left:
