@@ -4,7 +4,7 @@ import { isValidElement } from "react";
 import { BeforeAfter } from "@/components/before-after";
 import { SiteFooter } from "@/components/site-chrome";
 
-const title = "Training a model to write graders";
+const title = "Training a model to write RL graders";
 const description =
   "I built a reinforcement learning environment where a model learns to write graders for coding tasks, then used it to train Qwen3.5-9B.";
 
