@@ -9,19 +9,11 @@ import {
   luminance,
   swell,
 } from "@/lib/landscape";
-import {
-  type Climb,
-  createClimb,
-  glow,
-  isOver,
-  summitMoment,
-} from "@/lib/climbs";
 
 const COLUMNS = 340;
 const ROWS = 72;
 const LEVELS = 14;
 const RISE_SECONDS = 3;
-const FIELD_OPACITY = 0.6;
 
 // Resting heights are computed once and dots are grouped by brightness, which
 // keeps each frame down to a handful of fill styles.
@@ -52,14 +44,11 @@ export function Landscape({ className }: { className?: string }) {
     if (!canvas || !ctx) return;
 
     const levels = buildLevels();
-    const dots = levels.flat();
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     let width = 0;
     let heightPx = 0;
     let dotColor = "";
-    let accentColor = "";
-    let climbs: Climb[] = [];
     let frame = 0;
     let visible = true;
     let last = 0;
@@ -70,64 +59,27 @@ export function Landscape({ className }: { className?: string }) {
       // On load the surface swells up from flat while CSS fades it in.
       const t = motion.matches ? 1 : Math.min(1, clock / RISE_SECONDS);
       const rise = t * t * (3 - 2 * t);
-      const drawDot = ({ x, y, h }: { x: number; y: number; h: number }) => {
-        const { sx, sy, depth } = project(
-          x,
-          y,
-          rise * (h + swell(x, y, clock)),
-        );
-        if (sx < 0 || sx > width || sy < 0 || sy > heightPx) return;
-        const size = 7.6 / depth;
-        ctx.fillRect(sx - size / 2, sy - size / 2, size, size);
-      };
-
       ctx.clearRect(0, 0, width, heightPx);
       ctx.fillStyle = dotColor;
       levels.forEach((points, level) => {
-        ctx.globalAlpha = (FIELD_OPACITY * (level + 1)) / LEVELS;
-        for (const point of points) drawDot(point);
-      });
-
-      // Tint the same dots where a climb has just passed.
-      ctx.fillStyle = accentColor;
-      for (const climb of climbs) {
-        const moment = motion.matches ? summitMoment(climb) : clock;
-        for (const { dot, arrival, strength } of climb.lit) {
-          const blue = glow(moment - climb.start - arrival, strength);
-          if (blue < 0.01) continue;
-          ctx.globalAlpha = blue;
-          drawDot(dot);
+        ctx.globalAlpha = (level + 1) / LEVELS;
+        for (const { x, y, h } of points) {
+          const { sx, sy, depth } = project(
+            x,
+            y,
+            rise * (h + swell(x, y, clock)),
+          );
+          if (sx < 0 || sx > width || sy < 0 || sy > heightPx) continue;
+          const size = 7.6 / depth;
+          ctx.fillRect(sx - size / 2, sy - size / 2, size, size);
         }
-      }
-    };
-
-    // Keep a few climbs going, each starting at its own time.
-    const updateClimbs = () => {
-      const project = createCamera(width, heightPx);
-      const onScreen = ({ x, y }: { x: number; y: number }) => {
-        const { sx, sy } = project(x, y);
-        return (
-          sx > width * 0.08 &&
-          sx < width * 0.92 &&
-          sy > 0 &&
-          sy < heightPx * 0.8
-        );
-      };
-      const count = width < 640 ? 2 : 4;
-      const first = climbs.length === 0;
-      climbs = climbs.filter((climb) => !isOver(climb, clock));
-      for (let i = climbs.length; i < count; i++) {
-        const delay = first ? 1.5 + i * 3 : 1 + Math.random() * 3;
-        const climb = createClimb(clock + delay, dots, climbs, onScreen);
-        if (climb) climbs.push(climb);
-      }
+      });
     };
 
     const tick = (now: number) => {
       // A frame can be stamped slightly before `last` was read, so clamp at zero.
       clock += Math.min(0.05, Math.max(0, (now - last) / 1000));
       last = now;
-      updateClimbs();
       draw();
       frame = requestAnimationFrame(tick);
     };
@@ -142,10 +94,10 @@ export function Landscape({ className }: { className?: string }) {
       }
     };
 
-    const readColors = () => {
-      const style = getComputedStyle(document.documentElement);
-      dotColor = style.getPropertyValue("--dot").trim();
-      accentColor = style.getPropertyValue("--accent").trim();
+    const readColor = () => {
+      dotColor = getComputedStyle(document.documentElement)
+        .getPropertyValue("--dot")
+        .trim();
     };
 
     const resize = () => {
@@ -156,11 +108,10 @@ export function Landscape({ className }: { className?: string }) {
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(heightPx * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      updateClimbs();
       draw();
     };
 
-    readColors();
+    readColor();
     resize();
     update();
     canvas.dataset.ready = "";
