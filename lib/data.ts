@@ -16,22 +16,10 @@ export const intro: (string | { label: string; href: string })[] = [
 ];
 
 export const links = [
-  {
-    label: "github",
-    handle: "edzhuang",
-    href: "https://github.com/edzhuang",
-  },
-  {
-    label: "linkedin",
-    handle: "eddie-zhuang",
-    href: "https://www.linkedin.com/in/eddie-zhuang",
-  },
-  { label: "x", handle: "edzhuan", href: "https://x.com/edzhuan" },
-  {
-    label: "email",
-    handle: "zhuang.eddie@gmail.com",
-    href: "mailto:zhuang.eddie@gmail.com",
-  },
+  { label: "github", href: "https://github.com/edzhuang" },
+  { label: "linkedin", href: "https://www.linkedin.com/in/eddie-zhuang" },
+  { label: "x", href: "https://x.com/edzhuan" },
+  { label: "email", href: "mailto:zhuang.eddie@gmail.com" },
 ];
 
 export const experiences = [

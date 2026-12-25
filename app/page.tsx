@@ -20,44 +20,39 @@ export default function Home() {
       <div className={container}>
         <section aria-label="about" className="mt-60 sm:mt-80">
           <div className="h-px bg-rule" />
-          <div className="grid gap-x-8 gap-y-8 md:grid-cols-2">
-            <p className="max-w-[500px] pt-4 text-xl leading-8 text-pretty md:pt-1.5">
-              {intro.map((part) =>
-                typeof part === "string" ? (
-                  part
-                ) : (
-                  <a
-                    key={part.href}
-                    href={part.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline decoration-(--faint) decoration-dotted decoration-2 underline-offset-[5px] transition-colors hover:decoration-accent"
-                  >
-                    {part.label}
-                  </a>
-                ),
-              )}
-            </p>
-            <ul className="divide-y divide-rule border-t border-rule md:border-t-0">
-              {links.map(({ label, handle, href }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    {...(href.startsWith("http") && {
-                      target: "_blank",
-                      rel: "noopener noreferrer",
-                    })}
-                    className="group flex justify-between gap-4 py-3 transition-colors hover:text-accent"
-                  >
-                    {label}
-                    <span className="text-muted transition-colors group-hover:text-accent">
-                      {handle}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <p className="mt-5 text-xl leading-8 text-pretty sm:text-2xl sm:leading-9 sm:text-balance">
+            {intro.map((part) =>
+              typeof part === "string" ? (
+                part
+              ) : (
+                <a
+                  key={part.href}
+                  href={part.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-(--faint) decoration-dotted decoration-2 underline-offset-[5px] transition-colors hover:decoration-accent"
+                >
+                  {part.label}
+                </a>
+              ),
+            )}
+          </p>
+          <ul className="mt-7 flex gap-6">
+            {links.map(({ label, href }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  {...(href.startsWith("http") && {
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                  })}
+                  className="transition-colors hover:text-accent"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="mt-20 sm:mt-28">
