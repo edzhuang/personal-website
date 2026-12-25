@@ -4,20 +4,15 @@ const SOTI = "https://soti.net";
 const BOND = "https://bondbl.com";
 const MCMASTER = "https://mcmaster.ca";
 
-/** Paragraphs of text, with links written as { label, href }. */
-export const intro: (string | { label: string; href: string })[][] = [
-  [
-    "hi, i'm eddie, a computer science student at ",
-    { label: "mcmaster university", href: MCMASTER },
-    ". i'm interested in reinforcement learning and language models, and recently built an environment that teaches a small model to write graders.",
-  ],
-  [
-    "i've worked on llm tooling at ",
-    { label: "bond brand loyalty", href: BOND },
-    ", device management software at ",
-    { label: "soti", href: SOTI },
-    ", and reinforcement learning research at mcmaster. feel free to reach out if you want to talk!",
-  ],
+/** Text, with links written as { label, href }. */
+export const intro: (string | { label: string; href: string })[] = [
+  "hi, i'm eddie, a computer science student at ",
+  { label: "mcmaster university", href: MCMASTER },
+  ". i've built llm tooling at ",
+  { label: "bond brand loyalty", href: BOND },
+  ", worked on device management software at ",
+  { label: "soti", href: SOTI },
+  ", and researched reinforcement learning at mcmaster. feel free to reach out if you want to talk!",
 ];
 
 export const links = [
