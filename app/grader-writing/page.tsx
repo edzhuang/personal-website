@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { isValidElement } from "react";
+import { Children, cloneElement, isValidElement } from "react";
 import { BeforeAfter } from "@/components/before-after";
-import { SiteFooter } from "@/components/site-chrome";
+import { SectionList, type Section } from "@/components/section-list";
+import { container, SiteFooter } from "@/components/site-chrome";
 
 const title = "Training a model to write RL graders";
 const description =
@@ -83,8 +84,6 @@ const article = (
       confirmed twice: by running test cases, and by a reference grader
       written for each task.
     </p>
-
-    <h3>An example</h3>
     <p>
       One task asks for a function that makes change with the fewest
       coins. With coins of 1, 3 and 4, the best way to make 6 is 3 + 3.
@@ -134,8 +133,7 @@ const article = (
       correct solution that breaks a tie differently. A grader that
       trusts Python’s <code>==</code> can be fooled by the last trick.
     </p>
-
-    <h3>The reward</h3>
+    <p>The model’s reward is calculated like this:</p>
     <pre>
       <code>
         {
@@ -285,29 +283,44 @@ const minutes = Math.ceil(
   textOf(article).split(/\s+/).filter(Boolean).length / WORDS_PER_MINUTE,
 );
 
+/** The article with an id on each heading, so the section list can link to it. */
+const sections: Section[] = [];
+const body = Children.map(article.props.children, (node: React.ReactNode) => {
+  if (!isValidElement<{ id?: string }>(node) || node.type !== "h2") return node;
+  const heading = textOf(node);
+  const id = heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  sections.push({ id, title: heading });
+  return cloneElement(node, { id });
+});
+
 export default function GraderWriting() {
   return (
-    <div className="mx-auto w-full max-w-[744px] px-5 sm:px-8">
-      <header className="pt-10 text-sm leading-6 sm:pt-16">
-        <Link
-          href="/"
-          className="text-muted transition-colors hover:text-foreground"
-        >
-          eddie zhuang
-        </Link>
-        <h1 className="mt-16 text-[1.875rem] leading-[1.2] font-medium tracking-[-0.02em] text-balance sm:mt-24">
+    <div className={`${container} text-sm leading-6`}>
+      <header className="pt-14 sm:pt-28">
+        <div className="flex items-center gap-2.5 text-muted">
+          <Link href="/" className="transition-colors hover:text-foreground">
+            eddie zhuang
+          </Link>
+          <span aria-hidden="true" className="h-3.5 w-px bg-(--faint)" />
+          <time dateTime="2026-12-25">Dec 25, 2026</time>
+          <span aria-hidden="true" className="h-3.5 w-px bg-(--faint)" />
+          <span>{minutes} min read</span>
+        </div>
+        <h1 className="text-[2rem] leading-10 font-medium tracking-[-0.02em] text-balance">
           {title}
         </h1>
-        <p className="mt-3 text-muted">
-          december 2026 &middot; {minutes} min read
-        </p>
+        <div className="mt-4 h-px bg-rule" />
       </header>
 
-      <main className="article mt-10 sm:mt-12">{article}</main>
-
-      <div className="text-sm leading-6">
-        <SiteFooter />
+      <div className="mt-5 gap-x-20 lg:grid lg:grid-cols-3">
+        <main className="article max-w-[680px] lg:col-span-2">{body}</main>
+        <SectionList
+          sections={sections}
+          className="sticky top-10 hidden self-start lg:block"
+        />
       </div>
+
+      <SiteFooter />
     </div>
   );
 }
