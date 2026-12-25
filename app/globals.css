@@ -61,16 +61,16 @@ body {
 }
 
 .article h2 {
-  margin-top: 3.5rem;
-  font-size: 1.625rem;
+  margin-top: 3rem;
+  font-size: 1.375rem;
   line-height: 1.3;
   font-weight: 500;
   letter-spacing: -0.02em;
 }
 
 .article h3 {
-  margin-top: 2.25rem;
-  font-size: 1.25rem;
+  margin-top: 2rem;
+  font-size: 1.125rem;
   line-height: 1.4;
   font-weight: 500;
 }

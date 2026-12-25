@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { isValidElement } from "react";
 import { BeforeAfter } from "@/components/before-after";
-import { container, SiteFooter } from "@/components/site-chrome";
-import { SiteHeading } from "@/components/site-heading";
+import { SiteFooter } from "@/components/site-chrome";
 
 const title = "Teaching a small model to write graders";
 const description =
@@ -303,27 +302,27 @@ const minutes = Math.ceil(
 
 export default function GraderWriting() {
   return (
-    <>
-      <SiteHeading title={title}>
+    <div className="mx-auto w-full max-w-[744px] px-5 sm:px-8">
+      <header className="pt-10 text-sm leading-6 sm:pt-16">
         <Link
           href="/"
-          className="text-accent transition-colors hover:text-foreground"
+          className="text-muted transition-colors hover:text-foreground"
         >
           eddie zhuang
         </Link>
-        <p>december 2026</p>
-        <p>{minutes} min read</p>
-      </SiteHeading>
+        <h1 className="mt-16 text-[1.875rem] leading-[1.2] font-medium tracking-[-0.02em] text-balance sm:mt-24">
+          {title}
+        </h1>
+        <p className="mt-3 text-muted">
+          december 2026 &middot; {minutes} min read
+        </p>
+      </header>
 
-      <main className={container}>
-        <article className="article mt-8 max-w-[680px] sm:mt-10">
-          {article}
-        </article>
+      <main className="article mt-10 sm:mt-12">{article}</main>
 
-        <div className="text-sm leading-6">
-          <SiteFooter />
-        </div>
-      </main>
-    </>
+      <div className="text-sm leading-6">
+        <SiteFooter />
+      </div>
+    </div>
   );
 }
