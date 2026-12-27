@@ -34,14 +34,19 @@ One task asks for a function that makes change with the fewest coins. With coins
 
 A grader that compares against one expected answer can fail a correct solution that breaks a tie differently. A grader that trusts Python's `==` can be fooled by the last trick.
 
-The model's reward is calculated like this:
+The model's reward is mostly based on how well its grader separates correct solutions from the rest. Let $p$ be the share of correct solutions that the grader passes, and $f$ be the share of all other solutions that it fails. Then
 
-```
-separation = (share of correct solutions passed) x (share of all other solutions failed)
-reward     = 0.8 x separation + 0.2 x (share of runs with a valid verdict, right or wrong)
-```
+$$
+\text{separation} = p \times f
+$$
 
 The two shares are multiplied together, rather than put under a common denominator, to prevent reward hacking. A grader that accepts everything or rejects everything gets a separation of 0.
+
+The full reward also includes $v$, the share of runs that give a valid verdict, right or wrong:
+
+$$
+\text{reward} = 0.8 \times \text{separation} + 0.2 \times v
+$$
 
 The second part of the reward gives weak models something to learn from at the start of their training. Even a useless grader can collect that 0.2, so the scores in this article are separation, not reward.
 
