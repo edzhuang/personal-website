@@ -1,0 +1,80 @@
+---
+title: Reproducing ResNet in PyTorch
+description: I implemented ResNet in PyTorch and reproduced part of the paper's CIFAR-10 experiment, with test errors within 0.6 percentage points of the original.
+date: 2024-05-18
+---
+
+I implemented ResNet in PyTorch, as described in the 2015 paper [Deep Residual Learning for Image Recognition](https://arxiv.org/abs/1512.03385). I then used it to reproduce part of the paper's CIFAR-10 experiment, from section 4.2. For networks with 20, 32 and 44 layers, my test errors are within 0.6 percentage points of the paper's. The [code](https://github.com/edzhuang/resnet) is public.
+
+## The degradation problem
+
+ResNet is motivated by a problem the authors call degradation. They observed that as networks got deeper, their accuracy eventually got worse. This is counterintuitive, because you could take a shallower network and simply add more layers. If the added layers learned the identity mapping, meaning they left their inputs unchanged, the deeper network would perform just as well as the shallow one.
+
+However, it isn't trivial for nonlinear layers to learn the identity mapping. The authors hypothesized that it would be easier for them to learn to output zero.
+
+## Residual blocks
+
+Let H(x) be the mapping we want a few layers to learn. Instead of learning it directly, we let the layers learn the difference between it and their input:
+
+```
+F(x) = H(x) - x
+```
+
+The mapping we want is then:
+
+```
+H(x) = F(x) + x
+```
+
+This is easier to optimize, because the layers have the original input x as a reference. If H(x) really were the identity mapping, the layers would only have to learn F(x) = 0.
+
+In the network, this is done with shortcut connections. The input to a block of layers skips past them and is added to their output.
+
+<Figure
+  src="/resnet/block.png"
+  alt="A residual block: the input x passes through two weight layers to give F(x), while a shortcut carries x around them to be added at the end"
+  caption="A residual block, from Figure 2 of the paper"
+  width={560}
+  height={300}
+/>
+
+A residual network is a stack of these blocks. I used the version from the paper's CIFAR-10 experiment.
+
+## Results
+
+This graph from the paper shows error on CIFAR-10 during training. Dashed lines are training error, and bold lines are test error.
+
+<Figure
+  src="/resnet/paper.png"
+  alt="The paper's error curves for networks with 20 to 110 layers, which drop sharply about halfway through training. Deeper networks end with lower error."
+  caption="Figure 6 of the paper"
+  width={910}
+  height={613}
+/>
+
+This is the same graph with my results. Here, the solid lines are validation error.
+
+<Figure
+  src="/resnet/mine.png"
+  alt="My error curves for networks with 20, 32 and 44 layers. They also drop sharply about halfway through training, and deeper networks end with lower error."
+  caption="My training runs"
+  width={855}
+  height={607}
+/>
+
+These are the final errors on the CIFAR-10 test set:
+
+| Layers | Paper | Mine  |
+| ------ | ----- | ----- |
+| 20     | 8.75% | 8.76% |
+| 32     | 7.51% | 8.05% |
+| 44     | 7.17% | 7.07% |
+
+## The 56-layer network
+
+I was unable to get a lower test error with 56 layers. I noticed that other implementations online do at least one of two things differently:
+
+- They use the CIFAR-10 test set for validation, instead of splitting the training set into 45,000 images for training and 5,000 for validation like the paper does.
+- They use an older version of PyTorch, with major version 1. I used 2.3.
+
+I suspect that the PyTorch version affects test accuracy in this experiment. In [this GitHub issue](https://github.com/akamaster/pytorch_resnet_cifar10/issues/18), the author of another implementation got 7.5% error with PyTorch 1.2 and 6.7% with 1.1. Those were single runs, so the difference could also be chance.

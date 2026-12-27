@@ -1,14 +1,15 @@
 import type { MetadataRoute } from "next";
+import { getArticles } from "@/lib/writing";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+const SITE = "https://www.eddiezhuang.com";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const articles = await getArticles();
   return [
-    {
-      url: "https://www.eddiezhuang.com",
-      lastModified: new Date(),
-    },
-    {
-      url: "https://www.eddiezhuang.com/grader-writing",
-      lastModified: new Date(),
-    },
+    { url: SITE, lastModified: new Date() },
+    ...articles.map(({ slug, date }) => ({
+      url: `${SITE}/${slug}`,
+      lastModified: date,
+    })),
   ];
 }

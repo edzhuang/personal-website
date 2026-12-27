@@ -1,130 +1,76 @@
-import Link from "next/link";
-import { figures } from "@/components/figures";
-import { Landscape } from "@/components/landscape";
-import { container, SiteFooter } from "@/components/site-chrome";
-import { experiences, intro, links, projects } from "@/lib/data";
+import { ItemLink } from "@/components/item-link";
+import { Webring } from "@/components/webring";
+import {
+  contact,
+  intro,
+  projects,
+  type LinkedText,
+} from "@/lib/data";
+import { formatDate, getArticles } from "@/lib/writing";
 
-export default function Home() {
+function withLinks(text: LinkedText) {
+  return text.map((part) =>
+    typeof part === "string" ? (
+      part
+    ) : (
+      <a
+        key={part.href}
+        href={part.href}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {part.label}
+      </a>
+    ),
+  );
+}
+
+export default async function Home() {
+  const articles = await getArticles();
   return (
-    <main className="relative isolate text-sm leading-6">
-      <header className={`${container} pt-10 sm:pt-16`}>
-        <p className="text-muted">cs @ mcmaster</p>
-        <h1 className="text-[2rem] leading-10 font-medium tracking-[-0.02em]">
-          eddie zhuang
-        </h1>
-        <div className="mt-4 h-px bg-rule" />
-      </header>
+    <main>
+      <section className="mt-16 md:mt-20">
+        <h2 className="font-semibold">about</h2>
+        <div className="prose mt-6">
+          <p>{withLinks(intro)}</p>
+          <p>{withLinks(contact)}</p>
+        </div>
+      </section>
 
-      <Landscape className="landscape-mask pointer-events-none absolute inset-x-0 top-20 -z-10 h-[290px] w-full opacity-60 sm:top-24 sm:h-[400px]" />
+      <section className="mt-16 md:mt-20">
+        <h2 className="font-semibold">projects</h2>
+        <div className="-mx-4 mt-3 -mb-3">
+          {projects.map((project) => (
+            <ItemLink key={project.name} href={project.href} className="block">
+              <p>{project.name}</p>
+              <p className="text-muted">{project.description}</p>
+            </ItemLink>
+          ))}
+        </div>
+      </section>
 
-      <div className={container}>
-        <section aria-label="about" className="mt-60 sm:mt-80">
-          <div className="h-px bg-rule" />
-          <div className="mt-5 flex flex-col gap-x-12 gap-y-7 md:flex-row md:items-start md:justify-between">
-            <p className="max-w-[500px] text-xl leading-8 text-pretty">
-              {intro.map((part) =>
-                typeof part === "string" ? (
-                  part
-                ) : (
-                  <a
-                    key={part.href}
-                    href={part.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline decoration-(--faint) decoration-1 underline-offset-[5px] transition-colors hover:decoration-accent"
-                  >
-                    {part.label}
-                  </a>
-                ),
-              )}
-            </p>
-            <ul className="flex shrink-0 gap-2 md:-mt-0.5">
-              {links.map(({ label, href }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    {...(href.startsWith("http") && {
-                      target: "_blank",
-                      rel: "noopener noreferrer",
-                    })}
-                    className="block border border-rule px-3 py-2.5 transition-colors hover:bg-surface-hover md:py-[5px]"
-                  >
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+      <section className="mt-16 md:mt-20">
+        <h2 className="font-semibold">writing</h2>
+        <div className="-mx-4 mt-3 -mb-3">
+          {articles.map(({ slug, title, date }) => (
+            <ItemLink
+              key={slug}
+              href={`/${slug}`}
+              className="grid sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-x-4"
+            >
+              <p>{title.toLowerCase()}</p>
+              <p className="text-muted tabular-nums">
+                {formatDate(date, {
+                  month: "short",
+                  year: "numeric",
+                }).toLowerCase()}
+              </p>
+            </ItemLink>
+          ))}
+        </div>
+      </section>
 
-        <section className="mt-20 sm:mt-28">
-          <h2 className="text-[2rem] leading-10 font-medium tracking-[-0.02em]">
-            experience
-          </h2>
-          <div className="mt-4">
-            {experiences.map((exp) => (
-              <div key={exp.company}>
-                <div className="h-px bg-rule" />
-                <div className="grid gap-x-8 gap-y-3 pt-4 pb-10 md:grid-cols-2">
-                  <div>
-                    <h3 className="text-xl leading-8">
-                      <a
-                        href={exp.companyHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline decoration-transparent decoration-1 underline-offset-4 transition-colors hover:decoration-accent"
-                      >
-                        {exp.company}
-                      </a>
-                    </h3>
-                    <p className="text-muted">{exp.title}</p>
-                  </div>
-                  <div className="flex flex-col gap-1 md:pt-1">
-                    <p className="text-muted">{exp.date}</p>
-                    <p className="max-w-[52ch] text-pretty">{exp.description}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="mt-20 sm:mt-28">
-          <h2 className="text-[2rem] leading-10 font-medium tracking-[-0.02em]">
-            projects
-          </h2>
-          <div className="mt-4 h-px bg-rule" />
-          <div className="grid gap-px md:grid-cols-2">
-            {projects.map((project) => {
-              const Drawing = figures[project.figure];
-              const external = !project.href.startsWith("/");
-              return (
-                <Link
-                  key={project.name}
-                  href={project.href}
-                  {...(external && {
-                    target: "_blank",
-                    rel: "noopener noreferrer",
-                  })}
-                  className="flex flex-col justify-between gap-x-8 gap-y-10 bg-surface p-6 transition-colors hover:bg-surface-hover focus-visible:-outline-offset-2 sm:flex-row md:flex-col lg:flex-row"
-                >
-                  <div className="sm:flex-1">
-                    <h3 className="text-xl leading-8">{project.name}</h3>
-                    <p className="mt-2 max-w-[44ch] text-pretty text-muted">
-                      {project.description}
-                    </p>
-                  </div>
-                  <div className="w-52 shrink-0 self-center sm:self-end md:self-center lg:self-end">
-                    <Drawing />
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
-
-        <SiteFooter />
-      </div>
+      <Webring />
     </main>
   );
 }
