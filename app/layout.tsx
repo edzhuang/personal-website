@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
-import { Host_Grotesk } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
+import { SiteHeader } from "@/components/site-header";
 
-const hostGrotesk = Host_Grotesk({
-  variable: "--font-host-grotesk",
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
@@ -34,10 +40,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${hostGrotesk.variable} antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body>
-        {children}
+      <body className="min-h-full flex flex-col">
+        <div className="mx-auto w-full max-w-xl px-6 py-16 md:py-24">
+          <SiteHeader />
+          {children}
+        </div>
         <Analytics />
         <SpeedInsights />
       </body>
