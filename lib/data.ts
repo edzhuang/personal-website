@@ -25,6 +25,12 @@ export const contact: LinkedText = [
 
 export const projects = [
   {
+    name: "grader-writing",
+    href: "https://app.primeintellect.ai/dashboard/environments/edzhuang/grader-writing",
+    description:
+      "reinforcement learning environment that trains models to write graders for coding tasks",
+  },
+  {
     name: "aura-1",
     href: "https://huggingface.co/edzhuang/aura-1",
     description: "fine-tune of qwen2.5-vl-7b that achieves 91.7% on humanity's last exam",
