@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
 import "katex/dist/katex.min.css";
 import { formatDate, getArticle, getSlugs } from "@/lib/writing";
 
@@ -31,7 +33,16 @@ export default async function ArticlePage({ params }: Props) {
   const { title, date, Content } = await getArticle((await params).slug);
   return (
     <main>
-      <header className="mt-16 md:mt-20">
+      <Link
+        href="/"
+        className="inline-flex items-center gap-1 text-muted transition-colors duration-200 ease-out hover:text-foreground"
+      >
+        {/* The margin cancels the icon's built-in padding. */}
+        <ArrowLeft size={16} aria-hidden className="-ml-0.5" />
+        home
+      </Link>
+
+      <header className="mt-8">
         <h1 className="font-semibold text-balance">{title}</h1>
         <p className="text-muted">
           <time dateTime={date}>

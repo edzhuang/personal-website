@@ -29,6 +29,9 @@ export default async function Home() {
   const articles = await getArticles();
   return (
     <main>
+      <h1 className="font-semibold">eddie zhuang</h1>
+      <p className="text-muted">cs @ mcmaster</p>
+
       <section className="mt-16 md:mt-20">
         <h2 className="font-semibold">about</h2>
         <div className="prose mt-6">
