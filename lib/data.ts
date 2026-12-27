@@ -8,7 +8,7 @@ export const intro: LinkedText = [
   { label: "soti", href: "https://soti.net" },
   " and built internal ai tools at ",
   { label: "bond brand loyalty", href: "https://bondbl.com" },
-  ". before that, i researched reinforcement learning at mcmaster university.",
+  ". before that, i researched reinforcement learning at mcmaster.",
 ];
 
 export const contact: LinkedText = [
