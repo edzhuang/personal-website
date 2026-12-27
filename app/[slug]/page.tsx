@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "katex/dist/katex.min.css";
 import { formatDate, getArticle, getSlugs } from "@/lib/writing";
 
 type Props = { params: Promise<{ slug: string }> };

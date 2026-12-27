@@ -55,7 +55,7 @@ At first, I thought the model was reward hacking, which was Claude's explanation
 
 ## Results
 
-The main run was 60 steps of GRPO, training a LoRA adapter for Qwen3.5-9B. Training was done on two GPUs rented from Prime Intellect. It took 3.9 hours and cost about $31. The whole project cost about $41.
+The main run was 60 steps of GRPO, training a LoRA adapter for Qwen3.5-9B. Training was done on two GPUs rented from Prime Intellect. It took 3.9 hours and cost about \$31. The whole project cost about \$41.
 
 Qwen's score on the 15 held-out tasks went from 0.01 to 0.47 (95% confidence interval for the gain: 0.39 to 0.54). It improved on all 15 tasks. This means that it got dramatically better at writing graders, and that the ability carried over to tasks outside of the training data. Before training, 60% of its graders' runs crashed, timed out or gave no valid verdict. After training, 1% did.
 

@@ -14,28 +14,21 @@ However, it isn't trivial for nonlinear layers to learn the identity mapping. Th
 
 ## Residual blocks
 
-Let H(x) be the mapping we want a few layers to learn. Instead of learning it directly, we let the layers learn the difference between it and their input:
+Let $\mathcal{H}(x)$ be the mapping we want a few layers to learn. Instead of learning it directly, we let the layers learn the mapping $\mathcal{F}(x) := \mathcal{H}(x) - x$. The mapping we want can then be written as
 
-```
-F(x) = H(x) - x
-```
+$$
+\mathcal{H}(x) = \mathcal{F}(x) + x
+$$
 
-The mapping we want is then:
-
-```
-H(x) = F(x) + x
-```
-
-This is easier to optimize, because the layers have the original input x as a reference. If H(x) really were the identity mapping, the layers would only have to learn F(x) = 0.
+This is easier to optimize, because the layers have the original input $x$ as a reference. If $\mathcal{H}(x)$ really were the identity mapping, the layers would only have to learn $\mathcal{F}(x) = 0$.
 
 In the network, this is done with shortcut connections. The input to a block of layers skips past them and is added to their output.
 
 <Figure
-  src="/resnet/block.png"
+  src="/resnet/residual-block.png"
   alt="A residual block: the input x passes through two weight layers to give F(x), while a shortcut carries x around them to be added at the end"
-  caption="A residual block, from Figure 2 of the paper"
-  width={560}
-  height={300}
+  width={675}
+  height={375}
 />
 
 A residual network is a stack of these blocks. I used the version from the paper's CIFAR-10 experiment.
@@ -45,7 +38,7 @@ A residual network is a stack of these blocks. I used the version from the paper
 This graph from the paper shows error on CIFAR-10 during training. Dashed lines are training error, and bold lines are test error.
 
 <Figure
-  src="/resnet/paper.png"
+  src="/resnet/paper-training.png"
   alt="The paper's error curves for networks with 20 to 110 layers, which drop sharply about halfway through training. Deeper networks end with lower error."
   caption="Figure 6 of the paper"
   width={910}
@@ -55,7 +48,7 @@ This graph from the paper shows error on CIFAR-10 during training. Dashed lines 
 This is the same graph with my results. Here, the solid lines are validation error.
 
 <Figure
-  src="/resnet/mine.png"
+  src="/resnet/my-training.png"
   alt="My error curves for networks with 20, 32 and 44 layers. They also drop sharply about halfway through training, and deeper networks end with lower error."
   caption="My training runs"
   width={855}

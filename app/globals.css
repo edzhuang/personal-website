@@ -157,3 +157,10 @@ body {
   color: var(--muted);
   font-weight: 400;
 }
+
+/* A long equation scrolls instead of widening the page. */
+.prose .katex-display {
+  margin-block: 1.25rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}

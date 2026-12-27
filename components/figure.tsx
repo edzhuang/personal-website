@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-/** An image from public/ with a caption. */
+/** An image from public/, with an optional caption. */
 export function Figure({
   src,
   alt,
@@ -10,14 +10,16 @@ export function Figure({
 }: {
   src: string;
   alt: string;
-  caption: string;
+  caption?: string;
   width: number;
   height: number;
 }) {
   return (
     <figure>
       <Image src={src} alt={alt} width={width} height={height} />
-      <figcaption className="mt-5 text-muted">{caption}</figcaption>
+      {caption && (
+        <figcaption className="mt-5 text-muted">{caption}</figcaption>
+      )}
     </figure>
   );
 }

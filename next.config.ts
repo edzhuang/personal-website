@@ -15,8 +15,10 @@ const withMDX = createMDX({
       "remark-frontmatter",
       "remark-mdx-frontmatter",
       "remark-gfm",
+      "remark-math",
       "remark-smartypants",
     ],
+    rehypePlugins: ["rehype-katex"],
   },
 });
 
