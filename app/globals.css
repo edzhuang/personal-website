@@ -42,7 +42,7 @@ body {
       color-mix(in srgb, var(--foreground) 8%, transparent),
       transparent
     ),
-    color-mix(in srgb, var(--foreground) 5%, transparent);
+    color-mix(in srgb, var(--foreground) 8%, transparent);
   opacity: 0;
   transition: opacity 0.25s ease-out;
 }
